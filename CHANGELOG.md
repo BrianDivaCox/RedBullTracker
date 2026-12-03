@@ -1,5 +1,9 @@
 # Red Bull Master Tracker - Changelog
 
+## [v5.1.1] - 2026-12-03
+### Fixed
+- Added write permissions and 30-day heartbeat to flavor_radar workflow.
+
 ## [v5.1.0] - 2026-10-10
 ### Added
 - Added The Apple Edition (Fuji Apple and Ginger).
