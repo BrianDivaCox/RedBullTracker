@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
     # Allows manual trigger at any time from the GitHub Actions tab
 
+permissions:
+  contents: write
+
 jobs:
   discover-flavors:
     name: Crawl & Discover New Flavors
@@ -23,3 +26,20 @@ jobs:
 
       - name: Run Flavor Radar Crawler
         run: node scripts/flavor_radar.js
+
+      - name: 30-Day Heartbeat Commit (Prevent Auto-Disable)
+        run: |
+          LAST_COMMIT_TS=$(git log -1 --format=%ct)
+          NOW_TS=$(date +%s)
+          DIFF_DAYS=$(( (NOW_TS - LAST_COMMIT_TS) / 86400 ))
+          echo "Days since last commit: $DIFF_DAYS"
+          if [ "$DIFF_DAYS" -ge 30 ]; then
+            echo "Heartbeat: $(date -u +"%Y-%m-%dT%H:%M:%SZ")" > .github/flavor_radar_heartbeat.txt
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add .github/flavor_radar_heartbeat.txt
+            git commit -m "chore: 30-day workflow heartbeat to prevent GitHub auto-disable"
+            git push
+          else
+            echo "Skipping heartbeat commit (last commit was $DIFF_DAYS day(s) ago)."
+          fi
