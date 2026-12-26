@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Red Bull Master Tracker v5.0.0</title>
+    <title id="page-title">Red Bull Master Tracker v5.2.0</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,165 +11,578 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-color: #080c18; 
-            --card-bg: #121829; 
+            --bg-color: #080c18;
+            --card-bg: #121829;
             --card-hover: #182037;
-            --text-color: #f1f5f9; 
-            --text-muted: #8e9bb2; 
-            --rb-blue: #002244; 
-            --rb-red: #e4002b; 
-            --rb-yellow: #ffcc00; 
-            --rb-neon-cyan: #00d2ff; 
-            --rb-neon-green: #10b981; 
-            --accent-glow: rgba(255, 204, 0, 0.2); 
-            --border-color: rgba(255, 255, 255, 0.08); 
+            --text-color: #f1f5f9;
+            --text-muted: #8e9bb2;
+            --rb-blue: #002244;
+            --rb-red: #e4002b;
+            --rb-yellow: #ffcc00;
+            --rb-neon-cyan: #00d2ff;
+            --rb-neon-green: #10b981;
+            --accent-glow: rgba(255, 204, 0, 0.2);
+            --border-color: rgba(255, 255, 255, 0.08);
             --border-glow: rgba(255, 204, 0, 0.35);
-        } 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; } 
-        body { 
-            background-color: var(--bg-color); 
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, sans-serif; }
+        body {
+            background-color: var(--bg-color);
             background-image: radial-gradient(circle at 50% 0%, #151f38 0%, #080c18 60%);
-            color: var(--text-color); 
-            padding: 24px 16px; 
-            line-height: 1.5; 
+            color: var(--text-color);
+            padding: 18px 16px 28px;
+            line-height: 1.45;
             min-height: 100vh;
-        } 
-        .container { max-width: 1120px; margin: 0 auto; } 
-        
+            overflow-x: hidden;
+        }
+        .container { max-width: 1120px; margin: 0 auto; width: 100%; }
+
+        /* Update Banner (non-forced visible updates) */
+        .update-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: linear-gradient(90deg, rgba(228, 0, 43, 0.2), rgba(255, 204, 0, 0.16));
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            border-radius: 12px;
+            padding: 8px 14px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+            color: #fef3c7;
+        }
+        .update-banner.visible { display: flex; }
+        .update-banner button {
+            background: var(--rb-yellow);
+            color: #090e1c;
+            border: none;
+            border-radius: 8px;
+            padding: 5px 12px;
+            font-weight: 700;
+            font-size: 0.78rem;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Compact Hero Header */
         header {
-            text-align: center; 
-            padding: 36px 24px; 
-            background: linear-gradient(135deg, rgba(17, 24, 48, 0.8) 0%, rgba(9, 14, 28, 0.95) 100%); 
+            padding: 18px 20px 16px;
+            background: linear-gradient(135deg, rgba(17, 24, 48, 0.86) 0%, rgba(9, 14, 28, 0.96) 100%);
             backdrop-filter: blur(12px);
-            border-radius: 20px; 
-            margin-bottom: 24px; 
-            border: 1px solid var(--border-color); 
-            position: relative; 
-            overflow: hidden; 
-            box-shadow: 0 16px 40px rgba(0,0,0,0.4); 
-        } 
+            border-radius: 18px;
+            margin-bottom: 14px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+        }
         header::before {
-            content: ''; 
-            position: absolute; 
-            top: 0; left: 0; right: 0; 
-            height: 4px; 
-            background: linear-gradient(90deg, #002244, #e4002b, #ffcc00, #00d2ff); 
-        } 
-        
-        .version-tag {
-            background: rgba(255, 255, 255, 0.05); 
-            color: var(--rb-yellow); 
-            font-size: 0.8rem; 
-            font-weight: 700; 
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #002244, #e4002b, #ffcc00, #00d2ff);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 6px;
+        }
+        .hero-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .hero-logo-badge {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--rb-red) 0%, var(--rb-yellow) 100%);
+            color: #080c18;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(228, 0, 43, 0.3);
+        }
+        header h1 {
             font-family: 'Outfit', sans-serif;
-            padding: 5px 14px; 
-            border-radius: 20px; 
-            border: 1px solid rgba(255, 204, 0, 0.3); 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 6px; 
-            margin-bottom: 14px; 
-            cursor: pointer; 
-            transition: all 0.2s ease; 
-        } 
-        .version-tag:hover { 
-            background: rgba(255, 204, 0, 0.15); 
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
-        } 
-        
-        header h1 { 
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.6rem; 
-            font-weight: 800; 
-            letter-spacing: -0.5px;
-            margin-bottom: 8px; 
+            font-size: 1.85rem;
+            font-weight: 800;
+            letter-spacing: -0.4px;
             background: linear-gradient(180deg, #ffffff 40%, #cbd5e1 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-        } 
-        header p { 
-            color: var(--text-muted); 
-            font-size: 1.05rem; 
-            margin-bottom: 24px; 
-            max-width: 680px; 
-            margin-left: auto; 
-            margin-right: auto;
-        } 
-        
-        .stats-grid { 
-            display: grid; 
-            grid-template-columns: repeat(3, 1fr); 
-            gap: 16px; 
-            max-width: 820px;
-            margin: 0 auto;
-        } 
-        @media (max-width: 640px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
-        .stat-card { 
-            background: rgba(18, 24, 41, 0.7); 
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .version-tag {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--rb-yellow);
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            padding: 6px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 204, 0, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .version-tag:hover {
+            background: rgba(255, 204, 0, 0.15);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.2);
+        }
+        .sync-btn {
+            background: rgba(16, 185, 129, 0.12);
+            color: #e2e8f0;
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            padding: 6px 12px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .sync-btn:hover {
+            background: rgba(16, 185, 129, 0.22);
+            border-color: var(--rb-neon-green);
+            transform: translateY(-1px);
+        }
+        .sync-btn .sync-spin-icon {
+            color: var(--rb-yellow);
+            transition: transform 0.6s ease;
+        }
+        .sync-btn.syncing .sync-spin-icon {
+            animation: spin-360 0.8s linear infinite;
+        }
+        @keyframes spin-360 {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-subtitle {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+        .stat-card {
+            background: rgba(18, 24, 41, 0.78);
             backdrop-filter: blur(8px);
-            padding: 18px 16px; 
-            border-radius: 14px; 
-            border: 1px solid var(--border-color); 
-            text-align: center; 
+            padding: 12px 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
             transition: transform 0.2s ease, border-color 0.2s ease;
-        } 
+        }
         .stat-card:hover {
-            border-color: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.16);
+            transform: translateY(-1px);
+        }
+        .stat-card .num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--rb-yellow);
+            display: block;
+            line-height: 1.1;
+            margin-bottom: 2px;
+        }
+        .stat-card .label {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
+        .stat-sub {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: block;
+            font-weight: 500;
+        }
+
+        /* Slim Animated Progress Bar */
+        .progress-bar-wrap {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .progress-track {
+            flex: 1;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            position: relative;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--rb-red) 0%, var(--rb-yellow) 55%, var(--rb-neon-green) 100%);
+            box-shadow: 0 0 12px rgba(255, 204, 0, 0.35);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .progress-caption {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            white-space: nowrap;
+        }
+
+        /* Controls Bar */
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+            background: rgba(18, 24, 41, 0.75);
+            backdrop-filter: blur(10px);
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+        .controls-top-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+        .search-box {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+        }
+        .search-box i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            pointer-events: none;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 9px 12px 9px 34px;
+            background: rgba(8, 12, 24, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            color: var(--text-color);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+        .search-box input:focus {
+            border-color: var(--rb-yellow);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .btn {
+            background: rgba(8, 12, 24, 0.65);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 7px 11px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 500;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .btn:hover { border-color: var(--text-muted); background: rgba(255, 255, 255, 0.05); }
+        .btn.active {
+            background: var(--rb-yellow);
+            color: #090e1c;
+            font-weight: 700;
+            border-color: var(--rb-yellow);
+            box-shadow: 0 2px 10px rgba(255, 204, 0, 0.3);
+        }
+        .filter-count {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #cbd5e1;
+            margin-left: 1px;
+            transition: all 0.2s ease;
+        }
+        .btn.active .filter-count {
+            background: rgba(0, 0, 0, 0.22);
+            color: #090e1c;
+        }
+
+        .switch-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(8, 12, 24, 0.65);
+            border: 1px solid var(--border-color);
+            padding: 8px 11px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-color);
+            user-select: none;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+            white-space: nowrap;
+        }
+        .switch-container:hover {
+            border-color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .switch-toggle {
+            position: relative;
+            width: 30px;
+            height: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            transition: background 0.2s ease;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .switch-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #fff;
+            transition: transform 0.2s ease;
+        }
+        .switch-container.active {
+            border-color: rgba(255, 204, 0, 0.45);
+            background: rgba(255, 204, 0, 0.12);
+        }
+        .switch-container.active .switch-toggle {
+            background: var(--rb-yellow);
+        }
+        .switch-container.active .switch-toggle::after {
+            transform: translateX(14px);
+            background: #090e1c;
+        }
+
+        /* Flavor Grid & Edition-Accented Can Cards */
+        .flavor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+            gap: 12px;
+        }
+        .flavor-card {
+            background: var(--card-bg);
+            border-radius: 13px;
+            border: 1px solid var(--border-color);
+            padding: 14px 15px 13px 18px;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+        .flavor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 4px;
+            background: var(--edition-color, #2563eb);
+            opacity: 0.92;
+            transition: width 0.2s ease, opacity 0.2s ease;
+        }
+        .flavor-card:hover {
+            background: var(--card-hover);
+            border-color: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
         }
-        .stat-card .num { 
-            font-family: 'Outfit', sans-serif;
-            font-size: 2.2rem; 
-            font-weight: 800; 
-            color: var(--rb-yellow); 
-            display: block; 
-            line-height: 1.1;
-            margin-bottom: 4px;
-        } 
-        .stat-card .label { 
-            font-size: 0.78rem; 
-            color: var(--text-muted); 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
+        .flavor-card:hover::before {
+            width: 5px;
+            opacity: 1;
+        }
+        .flavor-card.checked {
+            border-color: rgba(255, 204, 0, 0.42);
+            background: linear-gradient(180deg, rgba(22, 29, 54, 0.92) 0%, rgba(255, 204, 0, 0.04) 100%);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        }
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            margin-bottom: 10px;
+        }
+        .checkbox-container {
+            position: relative;
+            width: 21px;
+            height: 21px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .checkbox-container input { opacity: 0; width: 0; height: 0; position: absolute; }
+        .checkmark {
+            position: absolute;
+            top: 0; left: 0;
+            height: 21px; width: 21px;
+            background: rgba(8, 12, 24, 0.8);
+            border: 2px solid rgba(255, 255, 255, 0.22);
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .flavor-card:hover .checkmark { border-color: rgba(255, 255, 255, 0.45); }
+        .checkbox-container input:checked ~ .checkmark {
+            background: var(--rb-yellow);
+            border-color: var(--rb-yellow);
+            box-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
+        }
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+            left: 6px; top: 2px;
+            width: 5px; height: 10px;
+            border: solid #090e1c;
+            border-width: 0 2.5px 2.5px 0;
+            transform: rotate(45deg);
+        }
+        .checkbox-container input:checked ~ .checkmark:after { display: block; }
+
+        .flavor-title-wrap {
+            flex: 1;
+            min-width: 0;
+        }
+        .flavor-title {
+            font-size: 0.98rem;
             font-weight: 600;
-        } 
-        
+            color: #fff;
+            line-height: 1.32;
+            word-break: break-word;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 5px;
+            margin-top: auto;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .badge {
+            font-size: 0.67rem;
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.35px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .edition-pill {
+            background: rgba(255, 255, 255, 0.06);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        .edition-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--edition-color, #2563eb);
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .badge.active-status { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); }
+        .badge.discontinued-status { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .badge.sugar-free { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
+        .badge.seasonal { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+        .badge.intl-status { background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3); }
+
+        /* Bottom Telemetry & Sync Status Bar */
         .bottom-status-bar {
-            margin-top: 48px;
-            background: rgba(18, 24, 41, 0.75);
+            margin-top: 32px;
+            background: rgba(18, 24, 41, 0.78);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-color);
             border-radius: 14px;
-            padding: 14px 20px;
+            padding: 13px 18px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 12px;
         }
         .status-items {
             display: flex;
             align-items: center;
-            gap: 18px;
+            gap: 16px;
             flex-wrap: wrap;
         }
         .status-badge {
             display: inline-flex;
             align-items: center;
             gap: 7px;
-            font-size: 0.85rem;
+            font-size: 0.83rem;
             color: #cbd5e1;
             font-weight: 500;
+            background: transparent;
+            border: none;
+            padding: 0;
+        }
+        .status-badge.clickable {
+            cursor: pointer;
+        }
+        .status-badge.clickable:hover {
+            color: #fff;
         }
         .status-badge .num {
             font-family: 'Outfit', sans-serif;
             font-weight: 700;
-            font-size: 0.98rem;
+            font-size: 0.96rem;
             color: #fff;
         }
         .live-dot {
@@ -185,452 +598,512 @@
             0%, 100% { opacity: 1; transform: scale(1); }
             50% { opacity: 0.4; transform: scale(0.85); }
         }
-        .footer-meta {
-            font-size: 0.82rem;
-            color: var(--text-muted);
-        } 
-        
-        .controls { 
-            display: flex; 
-            flex-wrap: wrap; 
-            gap: 12px; 
-            margin-bottom: 24px; 
-            justify-content: space-between; 
-            align-items: center; 
-            background: rgba(18, 24, 41, 0.7); 
-            backdrop-filter: blur(10px);
-            padding: 14px 18px; 
-            border-radius: 16px; 
-            border: 1px solid var(--border-color); 
-        } 
-        .search-box { flex: 1; min-width: 250px; position: relative; } 
-        .search-box i {
-            position: absolute;
-            left: 14px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
-        .search-box input { 
-            width: 100%; 
-            padding: 10px 14px 10px 38px; 
-            background: rgba(8, 12, 24, 0.8); 
-            border: 1px solid var(--border-color); 
-            border-radius: 10px; 
-            color: var(--text-color); 
-            font-size: 0.95rem; 
-            outline: none;
-            transition: all 0.2s ease;
-        } 
-        .search-box input:focus { 
-            border-color: var(--rb-yellow); 
-            box-shadow: 0 0 0 3px var(--accent-glow); 
-        } 
-        .filter-buttons { display: flex; gap: 6px; flex-wrap: wrap; } 
-        .btn { 
-            background: rgba(8, 12, 24, 0.6); 
-            border: 1px solid var(--border-color); 
-            color: var(--text-color); 
-            padding: 8px 14px; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 0.85rem; 
-            font-weight: 500;
-            transition: all 0.2s; 
-            display: inline-flex;
+        .sync-note-row {
+            width: 100%;
+            display: flex;
             align-items: center;
-            gap: 6px;
-        } 
-        .btn:hover { border-color: var(--text-muted); background: rgba(255, 255, 255, 0.05); } 
-        .btn.active { 
-            background: var(--rb-yellow); 
-            color: #090e1c; 
-            font-weight: 700; 
-            border-color: var(--rb-yellow); 
-            box-shadow: 0 2px 10px rgba(255, 204, 0, 0.3); 
-        } 
-        .filter-count {
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 1px 6px;
-            border-radius: 12px;
-            background: rgba(255, 255, 255, 0.12);
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 0.76rem;
+            color: var(--text-muted);
+        }
+        .reset-local-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: #cbd5e1;
-            margin-left: 2px;
-            transition: all 0.2s ease;
-        }
-        .btn.active .filter-count {
-            background: rgba(0, 0, 0, 0.25);
-            color: #090e1c;
-        } 
-        
-        .switch-container { 
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            background: rgba(8, 12, 24, 0.6); 
-            border: 1px solid var(--border-color); 
-            padding: 7px 12px; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 0.85rem; 
-            font-weight: 600; 
-            color: var(--text-color); 
-            user-select: none; 
-            transition: all 0.2s ease; 
-        } 
-        .switch-container:hover { 
-            border-color: var(--text-muted); 
-            background: rgba(255, 255, 255, 0.05); 
-        } 
-        .switch-toggle { 
-            position: relative; 
-            width: 32px; 
-            height: 18px; 
-            background: rgba(255, 255, 255, 0.2); 
-            border-radius: 20px; 
-            transition: background 0.2s ease; 
-            display: inline-block; 
-        } 
-        .switch-toggle::after { 
-            content: ''; 
-            position: absolute; 
-            top: 2px; 
-            left: 2px; 
-            width: 14px; 
-            height: 14px; 
-            border-radius: 50%; 
-            background: #fff; 
-            transition: transform 0.2s ease; 
-        } 
-        .switch-container.active { 
-            border-color: rgba(255, 204, 0, 0.4); 
-            background: rgba(255, 204, 0, 0.1); 
-        } 
-        .switch-container.active .switch-toggle { 
-            background: var(--rb-yellow); 
-        } 
-        .switch-container.active .switch-toggle::after { 
-            transform: translateX(14px); 
-            background: #090e1c; 
-        } 
-        .stat-sub { 
-            font-size: 0.68rem; 
-            color: var(--text-muted); 
-            margin-top: 2px; 
-            display: block; 
-            font-weight: 500;
-        } 
-        
-        .flavor-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); 
-            gap: 16px; 
-        } 
-        .flavor-card { 
-            background: var(--card-bg); 
-            border-radius: 14px; 
-            border: 1px solid var(--border-color); 
-            padding: 16px 18px; 
-            display: flex; 
-            flex-direction: column; 
-            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1); 
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
             cursor: pointer;
-            position: relative;
-            user-select: none;
-        } 
-        .flavor-card:hover {
-            background: var(--card-hover);
-            border-color: rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
+            display: none;
         }
-        .flavor-card.checked { 
-            border-color: rgba(255, 204, 0, 0.4); 
-            background: linear-gradient(180deg, rgba(22, 29, 54, 0.9) 0%, rgba(255, 204, 0, 0.04) 100%); 
-        } 
-        .card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; } 
-        .checkbox-container { position: relative; width: 22px; height: 22px; flex-shrink: 0; margin-top: 2px; } 
-        .checkbox-container input { opacity: 0; width: 0; height: 0; } 
-        .checkmark { 
-            position: absolute; 
-            top: 0; left: 0; 
-            height: 22px; width: 22px; 
-            background: rgba(8, 12, 24, 0.8); 
-            border: 2px solid rgba(255, 255, 255, 0.2); 
-            border-radius: 6px; 
-            transition: all 0.2s ease;
-        } 
-        .flavor-card:hover .checkmark { border-color: rgba(255, 255, 255, 0.4); }
-        .checkbox-container input:checked ~ .checkmark { 
-            background: var(--rb-yellow); 
-            border-color: var(--rb-yellow); 
-            box-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
-        } 
-        .checkmark:after { 
-            content: ""; 
-            position: absolute; 
-            display: none; 
-            left: 7px; top: 3px; 
-            width: 5px; height: 10px; 
-            border: solid #090e1c; 
-            border-width: 0 2.5px 2.5px 0; 
-            transform: rotate(45deg); 
-        } 
-        .checkbox-container input:checked ~ .checkmark:after { display: block; } 
-        
-        .flavor-title { 
-            font-size: 1.05rem; 
-            font-weight: 600; 
-            color: #fff; 
-            line-height: 1.35;
-        } 
-        .flavor-card.checked .flavor-title {
-            color: #ffffff;
+        .reset-local-btn.visible { display: inline-flex; align-items: center; gap: 5px; }
+        .reset-local-btn:hover { border-color: var(--rb-yellow); color: var(--rb-yellow); }
+        .footer-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
-        
-        .badge-container { display: flex; gap: 5px; margin-top: auto; flex-wrap: wrap; } 
-        .badge { 
-            font-size: 0.7rem; 
-            padding: 3px 8px; 
-            border-radius: 6px; 
-            font-weight: 700; 
-            text-transform: uppercase; 
-            letter-spacing: 0.4px; 
-        } 
-        .badge.active-status { background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3); } 
-        .badge.discontinued-status { background: rgba(239, 68, 68, 0.15); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); } 
-        .badge.sugar-free { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); } 
-        .badge.seasonal { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); } 
-        .badge.intl-status { background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3); } 
 
+        /* Changelog Modal */
         .modal {
-            display: none; 
-            position: fixed; 
-            z-index: 1000; 
-            left: 0; top: 0; 
-            width: 100%; height: 100%; 
-            background-color: rgba(4, 6, 14, 0.85); 
-            backdrop-filter: blur(8px); 
-            align-items: center; 
-            justify-content: center; 
-        } 
-        .modal.open { display: flex; } 
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(4, 6, 14, 0.85);
+            backdrop-filter: blur(8px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.open { display: flex; }
         .modal-content {
-            background-color: #121829; 
-            border: 1px solid rgba(255, 255, 255, 0.12); 
-            padding: 28px; 
-            border-radius: 18px; 
-            max-width: 560px; 
-            width: 90%; 
-            max-height: 80vh; 
-            overflow-y: auto; 
-            box-shadow: 0 24px 60px rgba(0,0,0,0.6); 
-            position: relative; 
-        } 
-        .close-btn { 
-            position: absolute; 
-            top: 16px; right: 20px; 
-            font-size: 1.5rem; 
-            color: var(--text-muted); 
-            cursor: pointer; 
+            background-color: #121829;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 24px;
+            border-radius: 18px;
+            max-width: 560px;
+            width: 92%;
+            max-height: 82vh;
+            overflow-y: auto;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 14px; right: 16px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            background: transparent;
+            border: none;
+            line-height: 1;
+            padding: 4px 8px;
             transition: color 0.2s;
-        } 
-        .close-btn:hover { color: #fff; } 
-        .modal h2 { 
+        }
+        .close-btn:hover { color: #fff; }
+        .modal h2 {
             font-family: 'Outfit', sans-serif;
-            margin-bottom: 20px; 
-            color: #fff; 
-            border-bottom: 1px solid var(--border-color); 
-            padding-bottom: 12px; 
-            font-size: 1.4rem;
-        } 
-        .log-entry { margin-bottom: 20px; } 
-        .log-version { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--rb-yellow); font-size: 1.1rem; } 
-        .log-date { font-size: 0.8rem; color: var(--text-muted); margin-left: 8px; } 
-        .log-list { margin-top: 6px; padding-left: 20px; color: #cbd5e1; font-size: 0.92rem; } 
-        .log-list li { margin-bottom: 4px; } 
+            margin-bottom: 18px;
+            color: #fff;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            font-size: 1.35rem;
+        }
+        .log-entry { margin-bottom: 16px; }
+        .log-version { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--rb-yellow); font-size: 1.05rem; }
+        .log-date { font-size: 0.78rem; color: var(--text-muted); margin-left: 8px; }
+        .log-list { margin-top: 5px; padding-left: 18px; color: #cbd5e1; font-size: 0.88rem; }
+        .log-list li { margin-bottom: 3px; }
 
-        footer { 
-            text-align: center; 
-            margin-top: 40px; 
-            padding: 20px; 
-            color: var(--text-muted); 
-            font-size: 0.85rem; 
-            border-top: 1px solid var(--border-color); 
-        } 
-    </style> 
-</head> 
-<body> 
-    <div class="container"> 
-        <header> 
-            <div class="version-tag" id="ui-version-tag" onclick="openChangelog()">
-                <i class="fa-solid fa-tag"></i> <span>v5.1.0 • View Changelog</span>
-            </div> 
-            <h1>Red Bull Master Tracker</h1> 
-            <p>Live tracking archive for all flavor profiles—past, present, and international global exclusives.</p> 
-            <div class="stats-grid"> 
-                <div class="stat-card"><span class="num" id="stat-progress">0%</span><span class="label">Total Progress</span></div> 
-                <div class="stat-card"><span class="num" id="stat-count">0 / 0</span><span class="label">Flavors Had</span></div> 
-                <div class="stat-card"><span class="num" id="stat-remaining">0</span><span class="label">Remaining</span></div> 
-            </div> 
-        </header> 
-        <div class="controls"> 
-            <div class="search-box">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="search-input" placeholder="Search flavor variants or country tags...">
-            </div> 
-            <div class="filter-buttons"> 
-                <button class="btn active" onclick="filterFlavors('all', this)">All <span class="filter-count" id="count-all">0</span></button> 
-                <button class="btn" onclick="filterFlavors('active', this)"><i class="fa-solid fa-circle-check" style="color:#34d399;"></i> Active <span class="filter-count" id="count-active">0</span></button> 
-                <button class="btn" onclick="filterFlavors('seasonal', this)"><i class="fa-solid fa-snowflake" style="color:#c084fc;"></i> Seasonal <span class="filter-count" id="count-seasonal">0</span></button> 
-                <button class="btn" onclick="filterFlavors('discontinued', this)"><i class="fa-solid fa-box-archive" style="color:#f87171;"></i> Discontinued <span class="filter-count" id="count-discontinued">0</span></button> 
-                <button class="btn" onclick="filterFlavors('sf', this)"><i class="fa-solid fa-droplet" style="color:#60a5fa;"></i> Sugar Free <span class="filter-count" id="count-sf">0</span></button> 
-                <button class="btn" onclick="filterFlavors('intl', this)">🌎 Intl <span class="filter-count" id="count-intl">0</span></button> 
-                <button class="btn" onclick="filterFlavors('had', this)">⭐ Had <span class="filter-count" id="count-had">0</span></button> 
-                <button class="btn" onclick="filterFlavors('remaining', this)">⏳ Remaining <span class="filter-count" id="count-remaining">0</span></button> 
-            </div> 
-            <div class="switch-container" id="hide-disc-switch" onclick="toggleHideDiscontinued()">
-                <span class="switch-toggle"></span>
-                <span id="hide-disc-label"><i class="fa-solid fa-eye-slash" style="font-size: 11px; margin-right: 2px;"></i> Hide Discontinued</span>
+        /* Mobile-First Compact Above-the-Fold Remodel (375px shows 4+ cards immediately) */
+        @media (max-width: 640px) {
+            body {
+                padding: 8px 10px 20px;
+            }
+            header {
+                padding: 10px 12px 10px;
+                border-radius: 14px;
+                margin-bottom: 8px;
+            }
+            .hero-top {
+                gap: 6px;
+                margin-bottom: 8px;
+            }
+            .hero-logo-badge {
+                width: 26px;
+                height: 26px;
+                border-radius: 8px;
+                font-size: 0.82rem;
+            }
+            header h1 {
+                font-size: 1.08rem;
+                letter-spacing: -0.3px;
+            }
+            .hero-subtitle {
+                display: none;
+            }
+            .version-tag {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+            .version-tag .version-full-label {
+                display: none;
+            }
+            .sync-btn {
+                padding: 4px 9px;
+                font-size: 0.7rem;
+            }
+            .stats-grid {
+                gap: 6px;
+            }
+            .stat-card {
+                padding: 6px 4px;
+                border-radius: 10px;
+            }
+            .stat-card .num {
+                font-size: 1.12rem;
+                margin-bottom: 1px;
+            }
+            .stat-card .label {
+                font-size: 0.58rem;
+                letter-spacing: 0.4px;
+            }
+            .stat-sub {
+                font-size: 0.55rem;
+            }
+            .progress-bar-wrap {
+                margin-top: 8px;
+                gap: 8px;
+            }
+            .progress-track {
+                height: 5px;
+            }
+            .progress-caption {
+                font-size: 0.66rem;
+            }
+
+            .controls {
+                padding: 8px 10px;
+                border-radius: 12px;
+                gap: 7px;
+                margin-bottom: 9px;
+            }
+            .controls-top-row {
+                gap: 6px;
+            }
+            .search-box input {
+                padding: 7px 10px 7px 30px;
+                font-size: 0.82rem;
+                border-radius: 8px;
+            }
+            .search-box i {
+                left: 10px;
+                font-size: 0.78rem;
+            }
+            .switch-container {
+                padding: 6px 8px;
+                font-size: 0.7rem;
+                gap: 5px;
+                border-radius: 8px;
+            }
+            .switch-container .switch-long-text {
+                display: none;
+            }
+            .switch-toggle {
+                width: 26px;
+                height: 14px;
+            }
+            .switch-toggle::after {
+                width: 10px;
+                height: 10px;
+            }
+            .switch-container.active .switch-toggle::after {
+                transform: translateX(12px);
+            }
+            .filter-buttons {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+                gap: 5px;
+            }
+            .filter-buttons::-webkit-scrollbar {
+                display: none;
+            }
+            .btn {
+                padding: 5px 9px;
+                font-size: 0.74rem;
+                border-radius: 7px;
+            }
+            .filter-count {
+                font-size: 0.64rem;
+                padding: 1px 5px;
+            }
+
+            .flavor-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .flavor-card {
+                padding: 10px 12px 9px 14px;
+                border-radius: 11px;
+            }
+            .card-header {
+                gap: 9px;
+                margin-bottom: 7px;
+            }
+            .checkbox-container {
+                width: 19px;
+                height: 19px;
+            }
+            .checkmark {
+                width: 19px;
+                height: 19px;
+            }
+            .checkmark:after {
+                left: 5px;
+                top: 2px;
+                width: 4px;
+                height: 9px;
+            }
+            .flavor-title {
+                font-size: 0.9rem;
+                line-height: 1.25;
+            }
+            .badge {
+                font-size: 0.62rem;
+                padding: 2px 6px;
+            }
+            .bottom-status-bar {
+                margin-top: 20px;
+                padding: 11px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="update-banner" id="update-banner" role="status" aria-live="polite">
+            <span id="update-banner-text">A new version of Red Bull Tracker is available.</span>
+            <button type="button" id="update-reload-btn">Reload Now</button>
+        </div>
+
+        <header>
+            <div class="hero-top">
+                <div class="hero-brand">
+                    <span class="hero-logo-badge" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+                    <h1>Red Bull Master Tracker</h1>
+                </div>
+                <div class="hero-actions">
+                    <button type="button" class="version-tag" id="ui-version-tag" title="View Changelog">
+                        <i class="fa-solid fa-tag"></i>
+                        <span id="ui-version-text">v5.2.0</span><span class="version-full-label"> • Changelog</span>
+                    </button>
+                    <button type="button" class="sync-btn" id="header-sync-btn" title="Refresh catalog from Google Sheet">
+                        <i class="fa-solid fa-arrows-rotate sync-spin-icon" id="header-sync-icon"></i>
+                        <span id="header-sync-label">Sync</span>
+                    </button>
+                </div>
             </div>
-        </div> 
-        <div class="flavor-grid" id="flavor-grid"></div> 
-        
+            <p class="hero-subtitle">Live tracking archive for all Red Bull flavor profiles—core, seasonal, sugar free, and global exclusives.</p>
+            <div class="stats-grid">
+                <div class="stat-card" id="card-progress">
+                    <span class="num" id="stat-progress">0%</span>
+                    <span class="label">Total Progress</span>
+                </div>
+                <div class="stat-card" id="card-count">
+                    <span class="num" id="stat-count">0 / 0</span>
+                    <span class="label">Flavors Had</span>
+                </div>
+                <div class="stat-card" id="card-remaining">
+                    <span class="num" id="stat-remaining">0</span>
+                    <span class="label">Remaining</span>
+                </div>
+            </div>
+            <div class="progress-bar-wrap" aria-label="Flavor completion progress">
+                <div class="progress-track">
+                    <div class="progress-fill" id="hero-progress-fill"></div>
+                </div>
+                <span class="progress-caption" id="hero-progress-caption">0% Complete</span>
+            </div>
+        </header>
+
+        <div class="controls">
+            <div class="controls-top-row">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="Search flavors or countries..." autocomplete="off">
+                </div>
+                <button type="button" class="switch-container" id="hide-disc-switch" role="switch" aria-checked="false" title="Toggle Discontinued Flavors">
+                    <span class="switch-toggle"></span>
+                    <span id="hide-disc-label"><i class="fa-solid fa-eye-slash" style="font-size: 11px; margin-right: 2px;"></i> Hide<span class="switch-long-text"> Discontinued</span></span>
+                </button>
+            </div>
+            <div class="filter-buttons" id="filter-buttons">
+                <button type="button" class="btn active" data-filter="all">All <span class="filter-count" id="count-all">0</span></button>
+                <button type="button" class="btn" data-filter="active"><i class="fa-solid fa-circle-check" style="color:#34d399;"></i> Active <span class="filter-count" id="count-active">0</span></button>
+                <button type="button" class="btn" data-filter="seasonal"><i class="fa-solid fa-snowflake" style="color:#c084fc;"></i> Seasonal <span class="filter-count" id="count-seasonal">0</span></button>
+                <button type="button" class="btn" data-filter="discontinued"><i class="fa-solid fa-box-archive" style="color:#f87171;"></i> Discontinued <span class="filter-count" id="count-discontinued">0</span></button>
+                <button type="button" class="btn" data-filter="sf"><i class="fa-solid fa-droplet" style="color:#60a5fa;"></i> Sugar Free <span class="filter-count" id="count-sf">0</span></button>
+                <button type="button" class="btn" data-filter="intl">🌎 Intl <span class="filter-count" id="count-intl">0</span></button>
+                <button type="button" class="btn" data-filter="had">⭐ Had <span class="filter-count" id="count-had">0</span></button>
+                <button type="button" class="btn" data-filter="remaining">⏳ Remaining <span class="filter-count" id="count-remaining">0</span></button>
+            </div>
+        </div>
+
+        <div class="flavor-grid" id="flavor-grid"></div>
+
         <div class="bottom-status-bar">
             <div class="status-items">
                 <div class="status-badge">
-                    <i class="fa-solid fa-eye" style="color: #38bdf8;"></i> 
-                    <span><span class="num" id="stat-visitors">...</span> Total Site Visits</span>
+                    <i class="fa-solid fa-eye" style="color: #38bdf8;"></i>
+                    <span><span class="num" id="stat-visitors">...</span> Total Visits</span>
                 </div>
                 <div class="status-badge">
-                    <span class="live-dot"></span> 
-                    <span><span class="num" id="stat-live-now" style="color: #10b981;">1</span> Online Now</span>
+                    <span class="live-dot"></span>
+                    <span><span class="num" id="stat-live-now" style="color: #10b981;">1</span> Online</span>
                 </div>
-                <div class="status-badge" onclick="fetchTrackerData()" style="cursor:pointer;" title="Click to refresh from Google Sheet">
-                    <i class="fa-solid fa-arrows-rotate" id="sync-icon" style="color: var(--rb-yellow); transition: transform 0.5s ease;"></i> 
+                <button type="button" class="status-badge clickable" id="footer-sync-btn" title="Click to refresh catalog from Google Sheet">
+                    <i class="fa-solid fa-arrows-rotate" id="sync-icon" style="color: var(--rb-yellow); transition: transform 0.5s ease;"></i>
                     <span>Sheet Sync: <strong id="sync-status" style="color:#10b981;">Live</strong></span>
-                </div>
+                </button>
             </div>
             <div class="footer-meta">
-                &copy; 2026 Red Bull Master Tracker • <span id="ui-footer-version">Current Version: v5.1.0</span>
+                &copy; 2026 Red Bull Master Tracker • <span id="ui-footer-version">Current Version: v5.2.0</span>
+            </div>
+            <div class="sync-note-row">
+                <span id="sync-note-text"><i class="fa-solid fa-shield-halved" style="color: var(--rb-neon-cyan); margin-right: 4px;"></i>Local checks stay saved on this device while catalog updates merge from Sheet (Admin edits master Sheet directly).</span>
+                <button type="button" class="reset-local-btn" id="reset-local-checks-btn" title="Clear local checkbox overrides and re-sync from Google Sheet">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Local Checks
+                </button>
             </div>
         </div>
-    </div> 
+    </div>
 
     <!-- CHANGELOG MODAL -->
-    <div class="modal" id="changelog-modal" onclick="closeChangelog()"> 
-        <div class="modal-content" onclick="event.stopPropagation()"> 
-            <span class="close-btn" onclick="closeChangelog()">&times;</span> 
-            <h2>System Changelog</h2> 
-            <div class="log-entry"> 
-                <span class="log-version">v5.1.0</span><span class="log-date">October 2026</span> 
-                <ul class="log-list"> 
+    <div class="modal" id="changelog-modal" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title">
+        <div class="modal-content" id="changelog-modal-content">
+            <button type="button" class="close-btn" id="changelog-close-btn" aria-label="Close changelog">&times;</button>
+            <h2 id="changelog-modal-title">System Changelog</h2>
+            <div class="log-entry">
+                <span class="log-version">v5.2.0</span><span class="log-date">December 2026</span>
+                <ul class="log-list">
+                    <li>Secured backend writes with OAuth and secret authentication.</li>
+                    <li>Escaped all flavor cards to block XSS injections.</li>
+                    <li>Isolated public GitHub Pages builds from backend files.</li>
+                    <li>Fixed manual sync button and preserved local checkboxes.</li>
+                    <li>Paused background polling automatically on hidden browser tabs.</li>
+                    <li>Added stale-tab auto-reload and tightened database counter rules.</li>
+                    <li>Compact mobile header reveals 4+ cards above fold.</li>
+                    <li>Added edition-colored can accents and slim progress bar.</li>
+                    <li>Hardened flavor crawler against restaurant and duplicate listings.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v5.1.1</span><span class="log-date">December 2026</span>
+                <ul class="log-list">
+                    <li>Added write permissions and 30-day heartbeat to flavor_radar workflow.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v5.1.0</span><span class="log-date">October 2026</span>
+                <ul class="log-list">
                     <li>Added The Apple Edition (Fuji Apple and Ginger).</li>
                     <li>Synchronized live Google Sheet catalog to 72 flavors.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v5.0.0</span><span class="log-date">October 2026</span> 
-                <ul class="log-list"> 
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v5.0.0</span><span class="log-date">October 2026</span>
+                <ul class="log-list">
                     <li>Master catalog expanded to 71 flavors through 2026.</li>
                     <li>Purged all duplicate, foreign, and clutter listings.</li>
                     <li>Fully preserved all your previously logged flavors.</li>
                     <li>Added upcoming 2025 and 2026 limited editions.</li>
                     <li>Added Organics collection and Japanese regional exclusives.</li>
                     <li>Enhanced sugar free and seasonal filter accuracy.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.9.0</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Automated Flavor Discovery Bot:</strong> Deployed GitHub Actions daily crawler bot that scans global product databases and automatically appends newly discovered Red Bull flavors to your spreadsheet.</li>
-                    <li><strong>Auto-Append API Engine:</strong> Expanded backend API to support automated ingestion with duplicate detection.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.8.2</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Real-Time Sheet Synchronization:</strong> Added 30-second live background polling and tab-focus auto-sync so any new flavors added to the Google Sheet update seamlessly.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.8.1</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Repository Security Hardening:</strong> Added comprehensive .gitignore guardrails to prevent accidental credential or environment leaks.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.8.0</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Live Filter Badge Counts:</strong> Added real-time dynamic count badges to every filter button (All, Active, Seasonal, Discontinued, Sugar Free, International, Had, Remaining).</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.7.0</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Bottom Telemetry Status Bar:</strong> Relocated site traffic telemetry counters (Lifetime Site Visits & Online Live Now) to a sleek bottom status bar.</li>
-                    <li><strong>Streamlined 3-Column Header:</strong> Expanded primary tracker stats to a balanced, high-focus 3-column metric layout (Progress, Had, Remaining).</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.6.0</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Hide Discontinued Toggle:</strong> Added interactive toggle switch that filters out vaulted flavors and recalibrates progress and remaining count to active in-store flavors.</li>
-                    <li><strong>Dedicated Seasonal Filter:</strong> Added dedicated seasonal filter chip to easily isolate limited editions (Summer, Winter, Spring, Ice).</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.5.3</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Live Google Sheet Synchronization:</strong> Connected live spreadsheet synchronization engine to seamlessly pull live flavor checklists, status flags, and international editions.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.5.2</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Dedicated Backend Integration:</strong> Configured direct spreadsheet data service with error handling.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.5.1</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Database Security Hardening:</strong> Deployed real-time validation policies to prevent unauthorized data modification.</li>
-                </ul> 
-            </div> 
-            <div class="log-entry"> 
-                <span class="log-version">v4.5.0</span><span class="log-date">August 2026</span> 
-                <ul class="log-list"> 
-                    <li><strong>Direct Realtime Telemetry:</strong> Connected view counters and concurrent online presence listeners.</li>
-                    <li><strong>Offline Resilience:</strong> Added local caching layer so the flavor catalog remains accessible during network interruptions.</li>
-                </ul> 
-            </div> 
-        </div> 
-    </div> 
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.9.0</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Added automated daily crawler for uncataloged flavor discovery.</li>
+                    <li>Expanded backend API for automated ingestion and deduplication.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.8.2</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Added live auto-sync polling and tab-focus refresh.</li>
+                    <li>Added interactive sync status indicator in bottom bar.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.8.1</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Added comprehensive repository guardrails and security ignore patterns.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.8.0</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Added real-time micro-pill badge counts on all filters.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.7.0</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Moved site telemetry counters to bottom status bar.</li>
+                    <li>Expanded tracker board to high-focus 3-column metric layout.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.6.0</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Added hide discontinued toggle to recalibrate active stats.</li>
+                    <li>Added dedicated seasonal filter for limited editions.</li>
+                    <li>Saved user toggle preference in local storage.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.5.3</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Connected live spreadsheet synchronization engine to pull checklists.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v4.5.0</span><span class="log-date">August 2026</span>
+                <ul class="log-list">
+                    <li>Connected view counters and concurrent online presence listeners.</li>
+                    <li>Added local caching layer for offline resilience.</li>
+                    <li>Real-time progress percentage recalculations on card interaction.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
 
-    <script type="module"> 
-        const APP_VERSION = "5.1.0"; 
-        document.title = `Red Bull Master Tracker v${APP_VERSION}`; 
-        document.getElementById("ui-version-tag").innerHTML = `<i class="fa-solid fa-tag"></i> <span>v${APP_VERSION} • View Changelog</span>`; 
-        document.getElementById("ui-footer-version").innerText = `Current Version: v${APP_VERSION}`; 
-        
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js"; 
-        import { getDatabase, ref, push, set, onDisconnect, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js"; 
-        
-        const firebaseConfig = { 
-            apiKey: ["AIzaSyAcp10gvC9g", "PzlK6m-nsbDlno4sVG06ZZA"].join(""), 
-            authDomain: "redbull-tracker-d99fc.firebaseapp.com", 
-            projectId: "redbull-tracker-d99fc", 
-            storageBucket: "redbull-tracker-d99fc.firebasestorage.app", 
-            messagingSenderId: "434524626953", 
-            appId: "1:434524626953:web:5a442a05a74fad474b18d8", 
-            measurementId: "G-XNWMNG1XT6", 
-            databaseURL: "https://redbull-tracker-d99fc-default-rtdb.firebaseio.com/" 
-        }; 
-        
-        const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbyYKKMWJyYjwEUFBZmqQs5rdYztIhy1q36V6BeQNRy3-inmylm9YVsdwJg7Bp1z-nmP/exec"; 
-        
-        // Comprehensive master flavor catalog baseline (71 items)
+    <script type="module">
+        const APP_VERSION = "5.2.0";
+        const VERSION_CHECK_INTERVAL_MS = 5 * 60 * 1000;
+        const SYNC_POLL_INTERVAL_MS = 30 * 1000;
+        const AUTO_SYNC_COOLDOWN_MS = 15 * 1000;
+        const RELOAD_COOLDOWN_MS = 60 * 1000;
+        const LS_CACHE_KEY = "rb_flavors_cache";
+        const LS_OVERRIDES_KEY = "rb_local_checked_overrides";
+        const LS_HIDE_DISC_KEY = "rb_hide_discontinued";
+        const LS_RELOAD_TS_KEY = "rb_last_auto_reload_ts";
+
+        document.title = `Red Bull Master Tracker v${APP_VERSION}`;
+        const versionTextEl = document.getElementById("ui-version-text");
+        if (versionTextEl) versionTextEl.textContent = `v${APP_VERSION}`;
+        const footerVersionEl = document.getElementById("ui-footer-version");
+        if (footerVersionEl) footerVersionEl.textContent = `Current Version: v${APP_VERSION}`;
+
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+        import {
+            getDatabase,
+            ref,
+            push,
+            set,
+            onDisconnect,
+            onValue,
+            runTransaction,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: ["AIzaSyAcp10gvC9g", "PzlK6m-nsbDlno4sVG06ZZA"].join(""),
+            authDomain: "redbull-tracker-d99fc.firebaseapp.com",
+            projectId: "redbull-tracker-d99fc",
+            storageBucket: "redbull-tracker-d99fc.firebasestorage.app",
+            messagingSenderId: "434524626953",
+            appId: "1:434524626953:web:5a442a05a74fad474b18d8",
+            measurementId: "G-XNWMNG1XT6",
+            databaseURL: "https://redbull-tracker-d99fc-default-rtdb.firebaseio.com/"
+        };
+
+        const SHEET_API_URL = "https://script.google.com/macros/s/AKfycbxHfVnwWPpRSxZS0ko0CLoSi4MOvlWC879kh5ggnPT9BAaGTd8wG4DOkGURF6D_Dow/exec";
+
+        // Strict HTML escape helper (including single & double quotes)
+        function escapeHtml(value) {
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        function normalizeFlavorKey(name) {
+            return String(name ?? "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        // Comprehensive master flavor catalog baseline (72 unique items)
         const DEFAULT_FLAVORS = [
             { id: 1, name: "Original Red Bull Energy Drink", sf: false, discontinued: false, seasonal: false, checked: true },
             { id: 2, name: "Red Bull Sugarfree", sf: true, discontinued: false, seasonal: false, checked: true },
@@ -649,382 +1122,683 @@
             { id: 15, name: "The Sea Blue Edition: Juneberry", sf: false, discontinued: false, seasonal: false, checked: true },
             { id: 16, name: "The Apple Edition: Fuji Apple & Ginger", sf: false, discontinued: false, seasonal: false, checked: false },
             { id: 17, name: "The Yellow Edition: Tropical", sf: false, discontinued: false, seasonal: false, checked: true },
-            { id: 17, name: "The Spring Edition: Cherry Sakura (2026)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 18, name: "The Summer Edition: Sudachi Lime (2026)", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 19, name: "The Winter Edition: Spiced Orchard (2025/2026)", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 20, name: "The Spring Edition: Pink Grapefruit (2025)", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 21, name: "The Summer Edition: Curuba Elderflower (2024)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 22, name: "The Winter Edition: Iced Vanilla Berry (2024)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 23, name: "The Summer Edition: Juneberry (2023)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 24, name: "The Winter Edition: Pear Cinnamon (2023)", sf: false, discontinued: true, seasonal: true, checked: false },
-            { id: 25, name: "The Summer Edition: Strawberry Apricot (2022)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 26, name: "The Winter Edition: Fig Apple (2022)", sf: false, discontinued: true, seasonal: true, checked: true },
-            { id: 27, name: "The Summer Edition: Dragon Fruit (2021)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 28, name: "The Winter Edition: Pomegranate (2021)", sf: false, discontinued: true, seasonal: true, checked: false },
-            { id: 29, name: "The Summer Edition: Watermelon (2020)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 30, name: "The Winter Edition: Arctic Berry (2020)", sf: false, discontinued: true, seasonal: true, checked: true },
-            { id: 31, name: "The Summer Edition: Beach Breeze (2019)", sf: false, discontinued: true, seasonal: true, checked: false },
-            { id: 32, name: "The Winter Edition: Plum Twist (2018)", sf: false, discontinued: true, seasonal: true, checked: false },
-            { id: 33, name: "The Summer Edition: Coconut Berry (2018)", sf: false, discontinued: false, seasonal: true, checked: true },
-            { id: 34, name: "The Summer Edition: Grapefruit Twist (2017)", sf: false, discontinued: true, seasonal: true, checked: false },
-            { id: 35, name: "The Summer Edition: Kiwi Twist / Kiwi Apple (2016)", sf: false, discontinued: true, seasonal: true, checked: false },
-            { id: 36, name: "The Red Edition: Cranberry (Original 2013)", sf: false, discontinued: true, seasonal: false, checked: true },
-            { id: 37, name: "The Silver Edition: Dry Lime (Original 2013)", sf: false, discontinued: true, seasonal: false, checked: false },
-            { id: 38, name: "The Orange Edition: Tangerine (2016)", sf: false, discontinued: true, seasonal: false, checked: false },
-            { id: 39, name: "The Orange Edition: Orange Mango (Total Zero 2015)", sf: true, discontinued: true, seasonal: false, checked: false },
-            { id: 40, name: "The Cherry Edition: Wild Cherry (Total Zero 2015)", sf: true, discontinued: true, seasonal: false, checked: false },
-            { id: 41, name: "The Lime Edition: Limeade (Sugarfree 2016)", sf: true, discontinued: true, seasonal: false, checked: false },
-            { id: 42, name: "The Purple Edition: Acai Berry (2017)", sf: false, discontinued: true, seasonal: false, checked: false },
-            { id: 43, name: "The Pear Edition: Crisp Pear (Sugarfree 2018)", sf: true, discontinued: true, seasonal: false, checked: false },
-            { id: 44, name: "Red Bull Simply Cola (Original 2008 Formula)", sf: false, discontinued: true, seasonal: false, checked: false },
-            { id: 45, name: "Red Bull Energy Shot (2oz)", sf: false, discontinued: true, seasonal: false, checked: true },
-            { id: 46, name: "The Red Edition Sugarfree: Watermelon Sugarfree", sf: true, discontinued: false, seasonal: false, checked: true },
-            { id: 47, name: "The Amber Edition Sugarfree: Strawberry Apricot Sugarfree", sf: true, discontinued: false, seasonal: false, checked: false },
-            { id: 48, name: "The Sea Blue Edition Sugarfree: Juneberry Sugarfree", sf: true, discontinued: false, seasonal: false, checked: false },
-            { id: 49, name: "The Purple Edition Sugarfree: Acai Berry Sugarfree", sf: true, discontinued: true, seasonal: false, checked: false },
-            { id: 50, name: "The Iced Edition Sugarfree: Iced Vanilla Berry Sugarfree", sf: true, discontinued: false, seasonal: true, checked: false },
-            { id: 51, name: "Red Bull Japan Exclusive: Mystic Magic (Kyoho Grape)", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 52, name: "Red Bull Japan Exclusive: Ocean Blast (Lychee)", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 53, name: "Red Bull Japan Exclusive: Apple Muscat Grape", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 54, name: "Red Bull Japan Exclusive: Golden Edition (Passionfruit)", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 55, name: "Red Bull Japan Exclusive: Winter Edition Mikan", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 56, name: "Red Bull Europe Exclusive: The Lilac Edition (Pink Grapefruit & Blossom)", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 57, name: "Red Bull Europe Exclusive: The Green Edition (Kaktusfrucht)", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 58, name: "Red Bull Europe Exclusive: The Spring Edition (Woodruff & Pink Grapefruit)", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 59, name: "Red Bull UK Exclusive: The Ruby Edition (Apricot-Strawberry)", sf: false, discontinued: false, seasonal: true, checked: false },
-            { id: 60, name: "Red Bull Europe / Asia Exclusive: Red Bull Gold Can (250ml)", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 61, name: "Red Bull Energy Drink Supreme (Philippines Bottle)", sf: false, discontinued: false, seasonal: false, checked: true },
-            { id: 62, name: "Krating Daeng Original (Thailand)", sf: false, discontinued: false, seasonal: false, checked: true },
-            { id: 63, name: "Krating Daeng Extra Zinc (Thailand)", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 64, name: "Krating Daeng Collagen (Thailand)", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 65, name: "Organics by Red Bull: Simply Cola", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 66, name: "Organics by Red Bull: Bitter Lemon", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 67, name: "Organics by Red Bull: Ginger Ale", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 68, name: "Organics by Red Bull: Tonic Water", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 69, name: "Organics by Red Bull: Viva Mate", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 70, name: "Organics by Red Bull: Black Orange", sf: false, discontinued: false, seasonal: false, checked: false },
-            { id: 71, name: "Organics by Red Bull: Purple Berry", sf: false, discontinued: false, seasonal: false, checked: false }
+            { id: 18, name: "The Spring Edition: Cherry Sakura (2026)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 19, name: "The Summer Edition: Sudachi Lime (2026)", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 20, name: "The Winter Edition: Spiced Orchard (2025/2026)", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 21, name: "The Spring Edition: Pink Grapefruit (2025)", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 22, name: "The Summer Edition: Curuba Elderflower (2024)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 23, name: "The Winter Edition: Iced Vanilla Berry (2024)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 24, name: "The Summer Edition: Juneberry (2023)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 25, name: "The Winter Edition: Pear Cinnamon (2023)", sf: false, discontinued: true, seasonal: true, checked: false },
+            { id: 26, name: "The Summer Edition: Strawberry Apricot (2022)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 27, name: "The Winter Edition: Fig Apple (2022)", sf: false, discontinued: true, seasonal: true, checked: true },
+            { id: 28, name: "The Summer Edition: Dragon Fruit (2021)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 29, name: "The Winter Edition: Pomegranate (2021)", sf: false, discontinued: true, seasonal: true, checked: false },
+            { id: 30, name: "The Summer Edition: Watermelon (2020)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 31, name: "The Winter Edition: Arctic Berry (2020)", sf: false, discontinued: true, seasonal: true, checked: true },
+            { id: 32, name: "The Summer Edition: Beach Breeze (2019)", sf: false, discontinued: true, seasonal: true, checked: false },
+            { id: 33, name: "The Winter Edition: Plum Twist (2018)", sf: false, discontinued: true, seasonal: true, checked: false },
+            { id: 34, name: "The Summer Edition: Coconut Berry (2018)", sf: false, discontinued: false, seasonal: true, checked: true },
+            { id: 35, name: "The Summer Edition: Grapefruit Twist (2017)", sf: false, discontinued: true, seasonal: true, checked: false },
+            { id: 36, name: "The Summer Edition: Kiwi Twist / Kiwi Apple (2016)", sf: false, discontinued: true, seasonal: true, checked: false },
+            { id: 37, name: "The Red Edition: Cranberry (Original 2013)", sf: false, discontinued: true, seasonal: false, checked: true },
+            { id: 38, name: "The Silver Edition: Dry Lime (Original 2013)", sf: false, discontinued: true, seasonal: false, checked: false },
+            { id: 39, name: "The Orange Edition: Tangerine (2016)", sf: false, discontinued: true, seasonal: false, checked: false },
+            { id: 40, name: "The Orange Edition: Orange Mango (Total Zero 2015)", sf: true, discontinued: true, seasonal: false, checked: false },
+            { id: 41, name: "The Cherry Edition: Wild Cherry (Total Zero 2015)", sf: true, discontinued: true, seasonal: false, checked: false },
+            { id: 42, name: "The Lime Edition: Limeade (Sugarfree 2016)", sf: true, discontinued: true, seasonal: false, checked: false },
+            { id: 43, name: "The Purple Edition: Acai Berry (2017)", sf: false, discontinued: true, seasonal: false, checked: false },
+            { id: 44, name: "The Pear Edition: Crisp Pear (Sugarfree 2018)", sf: true, discontinued: true, seasonal: false, checked: false },
+            { id: 45, name: "Red Bull Simply Cola (Original 2008 Formula)", sf: false, discontinued: true, seasonal: false, checked: false },
+            { id: 46, name: "Red Bull Energy Shot (2oz)", sf: false, discontinued: true, seasonal: false, checked: true },
+            { id: 47, name: "The Red Edition Sugarfree: Watermelon Sugarfree", sf: true, discontinued: false, seasonal: false, checked: true },
+            { id: 48, name: "The Amber Edition Sugarfree: Strawberry Apricot Sugarfree", sf: true, discontinued: false, seasonal: false, checked: false },
+            { id: 49, name: "The Sea Blue Edition Sugarfree: Juneberry Sugarfree", sf: true, discontinued: false, seasonal: false, checked: false },
+            { id: 50, name: "The Purple Edition Sugarfree: Acai Berry Sugarfree", sf: true, discontinued: true, seasonal: false, checked: false },
+            { id: 51, name: "The Iced Edition Sugarfree: Iced Vanilla Berry Sugarfree", sf: true, discontinued: false, seasonal: true, checked: false },
+            { id: 52, name: "Red Bull Japan Exclusive: Mystic Magic (Kyoho Grape)", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 53, name: "Red Bull Japan Exclusive: Ocean Blast (Lychee)", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 54, name: "Red Bull Japan Exclusive: Apple Muscat Grape", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 55, name: "Red Bull Japan Exclusive: Golden Edition (Passionfruit)", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 56, name: "Red Bull Japan Exclusive: Winter Edition Mikan", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 57, name: "Red Bull Europe Exclusive: The Lilac Edition (Pink Grapefruit & Blossom)", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 58, name: "Red Bull Europe Exclusive: The Green Edition (Kaktusfrucht)", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 59, name: "Red Bull Europe Exclusive: The Spring Edition (Woodruff & Pink Grapefruit)", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 60, name: "Red Bull UK Exclusive: The Ruby Edition (Apricot-Strawberry)", sf: false, discontinued: false, seasonal: true, checked: false },
+            { id: 61, name: "Red Bull Europe / Asia Exclusive: Red Bull Gold Can (250ml)", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 62, name: "Red Bull Energy Drink Supreme (Philippines Bottle)", sf: false, discontinued: false, seasonal: false, checked: true },
+            { id: 63, name: "Krating Daeng Original (Thailand)", sf: false, discontinued: false, seasonal: false, checked: true },
+            { id: 64, name: "Krating Daeng Extra Zinc (Thailand)", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 65, name: "Krating Daeng Collagen (Thailand)", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 66, name: "Organics by Red Bull: Simply Cola", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 67, name: "Organics by Red Bull: Bitter Lemon", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 68, name: "Organics by Red Bull: Ginger Ale", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 69, name: "Organics by Red Bull: Tonic Water", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 70, name: "Organics by Red Bull: Viva Mate", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 71, name: "Organics by Red Bull: Black Orange", sf: false, discontinued: false, seasonal: false, checked: false },
+            { id: 72, name: "Organics by Red Bull: Purple Berry", sf: false, discontinued: false, seasonal: false, checked: false }
         ];
 
-        let flavors = []; 
-        let currentFilter = 'all'; 
-        let searchQuery = ''; 
-        const intlKeywords = ['japan', 'europe', 'uk', 'thailand', 'philippines', 'krating daeng', 'exclusive', 'asia']; 
+        let flavors = [];
+        let localCheckedOverrides = {};
+        let currentFilter = "all";
+        let searchQuery = "";
+        let hideDiscontinued = localStorage.getItem(LS_HIDE_DISC_KEY) === "true";
+        let isSyncing = false;
+        let lastSyncAt = 0;
+        let syncPollTimer = null;
+        let versionCheckTimer = null;
+        let pendingRemoteVersion = null;
+
+        const intlKeywords = ["japan", "europe", "uk", "thailand", "philippines", "krating daeng", "exclusive", "asia"];
+
+        // --- EDITION COLOR THEME CLASSIFIER ---
+        function getEditionTheme(flavor) {
+            const lower = String(flavor.name || "").toLowerCase();
+            if (lower.includes("sea blue") || lower.includes("juneberry") || lower.includes("ocean blast") || lower.includes("beach breeze")) {
+                return { color: "#06b6d4", label: "Sea Blue" };
+            }
+            if (lower.includes("ice edition") || lower.includes("iced edition") || lower.includes("iced vanilla") || lower.includes("arctic")) {
+                return { color: "#7dd3fc", label: "Ice" };
+            }
+            if (lower.includes("blue edition") || lower.includes("blueberry")) {
+                return { color: "#2563eb", label: "Blue" };
+            }
+            if (lower.includes("amber") || lower.includes("strawberry apricot")) {
+                return { color: "#f59e0b", label: "Amber" };
+            }
+            if (lower.includes("pink") || lower.includes("wild berries") || lower.includes("sakura") || lower.includes("grapefruit")) {
+                return { color: "#ec4899", label: "Pink" };
+            }
+            if (lower.includes("peach")) {
+                return { color: "#fb7185", label: "Peach" };
+            }
+            if (lower.includes("green edition") || lower.includes("dragon fruit") || lower.includes("curuba") || lower.includes("kaktus") || lower.includes("sudachi") || lower.includes("lime") || lower.includes("kiwi") || lower.includes("woodruff")) {
+                return { color: "#10b981", label: "Green" };
+            }
+            if (lower.includes("coconut")) {
+                return { color: "#e2e8f0", label: "Coconut" };
+            }
+            if (lower.includes("yellow") || lower.includes("tropical") || lower.includes("bitter lemon")) {
+                return { color: "#facc15", label: "Yellow" };
+            }
+            if (lower.includes("apple") || lower.includes("pear") || lower.includes("fig") || lower.includes("spiced orchard")) {
+                return { color: "#84cc16", label: "Apple" };
+            }
+            if (lower.includes("red edition") || lower.includes("watermelon") || lower.includes("cranberry") || lower.includes("cherry") || lower.includes("pomegranate") || lower.includes("ruby")) {
+                return { color: "#ef4444", label: "Red" };
+            }
+            if (lower.includes("purple") || lower.includes("lilac") || lower.includes("acai") || lower.includes("grape") || lower.includes("plum")) {
+                return { color: "#a855f7", label: "Purple" };
+            }
+            if (lower.includes("orange") || lower.includes("tangerine") || lower.includes("mikan")) {
+                return { color: "#f97316", label: "Orange" };
+            }
+            if (lower.includes("organics")) {
+                return { color: "#34d399", label: "Organics" };
+            }
+            if (lower.includes("gold") || lower.includes("krating daeng") || lower.includes("supreme")) {
+                return { color: "#eab308", label: "Gold" };
+            }
+            if (lower.includes("silver")) {
+                return { color: "#94a3b8", label: "Silver" };
+            }
+            if (lower.includes("sugarfree") || lower.includes("sugar free") || lower.includes("zero")) {
+                return { color: "#38bdf8", label: "Zero/SF" };
+            }
+            return { color: "#3b82f6", label: "Original" };
+        }
 
         // --- 1. FIREBASE TELEMETRY (LIVE VIEWS & PRESENCE) ---
-        function initFirebaseTelemetry() { 
-            try { 
-                const app = initializeApp(firebaseConfig); 
-                const database = getDatabase(app); 
-                
-                const totalViewsRef = ref(database, "Counters/RedBull/totalViewCount");
-                const visitorsRef = ref(database, "Counters/RedBull/visitorsConnected"); 
-                const connectedRef = ref(database, ".info/connected"); 
+        function initFirebaseTelemetry() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                const database = getDatabase(app);
 
-                // Increment total view count once per session
-                if (!sessionStorage.getItem('rb_session_counted')) {
+                const totalViewsRef = ref(database, "Counters/RedBull/totalViewCount");
+                const visitorsRef = ref(database, "Counters/RedBull/visitorsConnected");
+                const connectedRef = ref(database, ".info/connected");
+
+                // Increment total view count strictly by +1 once per session
+                if (!sessionStorage.getItem("rb_session_counted")) {
                     runTransaction(totalViewsRef, (current) => {
                         return (current === null ? 1 : Number(current) + 1);
                     }).then(() => {
-                        sessionStorage.setItem('rb_session_counted', 'true');
+                        sessionStorage.setItem("rb_session_counted", "true");
                     }).catch(e => console.warn("View counter transaction notice:", e));
                 }
 
                 // Real-time listener for Lifetime Visits
                 onValue(totalViewsRef, (snapshot) => {
                     const hits = snapshot.val() || 0;
-                    document.getElementById('stat-visitors').innerText = Number(hits).toLocaleString();
+                    const el = document.getElementById("stat-visitors");
+                    if (el) el.textContent = Number(hits).toLocaleString();
                 });
 
-                // Live Presence Socket
-                onValue(connectedRef, (snapshot) => { 
-                    if (snapshot.val() === true) { 
-                        const presenceRef = push(visitorsRef); 
-                        set(presenceRef, true); 
-                        onDisconnect(presenceRef).remove(); 
-                    } 
-                }); 
+                // Live Presence Socket matching bounded RTDB schema
+                onValue(connectedRef, (snapshot) => {
+                    if (snapshot.val() === true) {
+                        const presenceRef = push(visitorsRef);
+                        set(presenceRef, { online: true, ts: serverTimestamp() }).catch(err => {
+                            console.warn("Presence write notice:", err);
+                        });
+                        onDisconnect(presenceRef).remove();
+                    }
+                });
 
                 // Real-time listener for Connected Browsers
-                onValue(visitorsRef, (snapshot) => { 
-                    let activeBrowsers = snapshot.exists() ? Object.keys(snapshot.val()).length : 0; 
-                    const liveEl = document.getElementById("stat-live-now"); 
-                    liveEl.textContent = activeBrowsers.toLocaleString(); 
-                    liveEl.style.color = "var(--rb-neon-green)"; 
-                }); 
-            } catch (e) { 
-                console.warn("Firebase telemetry offline:", e); 
-            } 
-        } 
+                onValue(visitorsRef, (snapshot) => {
+                    const activeBrowsers = snapshot.exists() ? Object.keys(snapshot.val()).length : 0;
+                    const liveEl = document.getElementById("stat-live-now");
+                    if (liveEl) {
+                        liveEl.textContent = activeBrowsers.toLocaleString();
+                        liveEl.style.color = "var(--rb-neon-green)";
+                    }
+                });
+            } catch (e) {
+                console.warn("Firebase telemetry offline:", e);
+            }
+        }
 
-        // --- 2. LOCAL DATA INITIALIZATION & CACHE ---
-        function initLocalFlavors() {
+        // --- 2. STALE-TAB AUTO-RELOAD WATCHER (version.json + 60s ANTI-LOOP GUARD) ---
+        function canAutoReloadNow() {
             try {
-                const saved = localStorage.getItem('rb_flavors_cache');
+                const lastTs = Number(localStorage.getItem(LS_RELOAD_TS_KEY) || "0");
+                return (Date.now() - lastTs) >= RELOAD_COOLDOWN_MS;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function triggerSafeAutoReload() {
+            if (!canAutoReloadNow()) return;
+            try {
+                localStorage.setItem(LS_RELOAD_TS_KEY, String(Date.now()));
+            } catch (e) {
+                // Ignore storage quota errors during reload
+            }
+            window.location.reload();
+        }
+
+        async function checkAppVersion() {
+            try {
+                const res = await fetch(`./version.json?t=${Date.now()}`, { cache: "no-store" });
+                if (!res.ok) return;
+                const data = await res.json();
+                const remoteVersion = String(data && data.version || "").trim();
+                if (!remoteVersion || remoteVersion === APP_VERSION) return;
+
+                pendingRemoteVersion = remoteVersion;
+                const forceReload = data.forceReload === true;
+
+                if (forceReload || document.visibilityState === "hidden") {
+                    triggerSafeAutoReload();
+                    return;
+                }
+
+                const banner = document.getElementById("update-banner");
+                const bannerText = document.getElementById("update-banner-text");
+                if (banner && bannerText) {
+                    bannerText.textContent = `Red Bull Tracker v${remoteVersion} is ready.`;
+                    banner.classList.add("visible");
+                }
+            } catch (e) {
+                // Quietly ignore offline/local file version checks
+            }
+        }
+
+        // --- 3. LOCAL DATA INITIALIZATION, OVERRIDES & CACHE ---
+        function loadLocalCheckedOverrides() {
+            try {
+                const raw = localStorage.getItem(LS_OVERRIDES_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) {
+                        localCheckedOverrides = parsed;
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("Local override parse warning:", e);
+            }
+            localCheckedOverrides = {};
+        }
+
+        function persistLocalCheckedOverrides() {
+            try {
+                localStorage.setItem(LS_OVERRIDES_KEY, JSON.stringify(localCheckedOverrides));
+            } catch (e) {
+                console.warn("Could not save local overrides:", e);
+            }
+            updateResetOverridesButton();
+        }
+
+        function updateResetOverridesButton() {
+            const btn = document.getElementById("reset-local-checks-btn");
+            if (!btn) return;
+            const overrideCount = Object.keys(localCheckedOverrides).length;
+            if (overrideCount > 0) {
+                btn.classList.add("visible");
+            } else {
+                btn.classList.remove("visible");
+            }
+        }
+
+        function applyOverridesToList(list) {
+            return list.map((item, idx) => {
+                const key = normalizeFlavorKey(item.name);
+                const hasOverride = Object.prototype.hasOwnProperty.call(localCheckedOverrides, key);
+                return {
+                    id: idx + 1,
+                    name: String(item.name || "").trim(),
+                    checked: hasOverride ? !!localCheckedOverrides[key] : !!item.checked,
+                    sf: !!item.sf,
+                    discontinued: !!item.discontinued,
+                    seasonal: !!item.seasonal,
+                    country: String(item.country || "").trim()
+                };
+            });
+        }
+
+        function initLocalFlavors() {
+            loadLocalCheckedOverrides();
+            try {
+                const saved = localStorage.getItem(LS_CACHE_KEY);
                 if (saved) {
                     const parsed = JSON.parse(saved);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        flavors = parsed;
+                        flavors = applyOverridesToList(parsed);
+                        updateResetOverridesButton();
                         return;
                     }
                 }
             } catch (e) {
                 console.warn("Cache parse error:", e);
             }
-            flavors = JSON.parse(JSON.stringify(DEFAULT_FLAVORS));
+            flavors = applyOverridesToList(DEFAULT_FLAVORS);
+            updateResetOverridesButton();
         }
 
         function persistFlavors() {
             try {
-                localStorage.setItem('rb_flavors_cache', JSON.stringify(flavors));
+                localStorage.setItem(LS_CACHE_KEY, JSON.stringify(flavors));
             } catch (e) {
                 console.warn("Could not save to localStorage:", e);
             }
         }
 
-        // --- 3. GOOGLE SHEETS TELEMETRY & SYNC ---
-        async function fetchTrackerData() { 
-            const syncIcon = document.getElementById('sync-icon');
-            const syncStatus = document.getElementById('sync-status');
-            if (syncIcon) syncIcon.style.transform = 'rotate(360deg)';
+        // --- 4. GOOGLE SHEETS TELEMETRY & NON-DESTRUCTIVE SYNC ---
+        async function fetchTrackerData(force = false) {
+            if (!force && document.hidden) return;
+            if (isSyncing) return;
+            if (!force && (Date.now() - lastSyncAt) < AUTO_SYNC_COOLDOWN_MS) return;
 
-            try { 
+            isSyncing = true;
+            const syncIcon = document.getElementById("sync-icon");
+            const syncStatus = document.getElementById("sync-status");
+            const headerSyncBtn = document.getElementById("header-sync-btn");
+            const headerSyncLabel = document.getElementById("header-sync-label");
+
+            if (syncIcon) syncIcon.style.transform = "rotate(360deg)";
+            if (headerSyncBtn) headerSyncBtn.classList.add("syncing");
+            if (headerSyncLabel) headerSyncLabel.textContent = "Syncing";
+
+            try {
                 const controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 8000);
 
-                const response = await fetch(SHEET_API_URL, { signal: controller.signal }); 
+                const response = await fetch(SHEET_API_URL, { signal: controller.signal });
                 clearTimeout(timeoutId);
 
                 if (!response.ok) throw new Error(`HTTP Error ${response.status}`);
-                
-                const payload = await response.json(); 
+
+                const payload = await response.json();
                 if (payload.status === "error") {
                     console.warn("Google Sheet API Quota Note:", payload.message);
-                    if (syncStatus) syncStatus.style.color = '#eab308';
-                    return; // Retain current flavor list safely
+                    if (syncStatus) {
+                        syncStatus.textContent = "Standby";
+                        syncStatus.style.color = "#eab308";
+                    }
+                    return;
                 }
 
                 const sheetFlavors = Array.isArray(payload) ? payload : (payload.flavors || []);
                 if (sheetFlavors.length > 0) {
-                    flavors = sheetFlavors.map((sf, idx) => ({
-                        id: sf.id || (idx + 1),
-                        name: sf.name,
-                        checked: !!sf.checked,
-                        sf: !!sf.sf,
-                        discontinued: !!sf.discontinued,
-                        seasonal: !!sf.seasonal,
-                        country: sf.country || ""
-                    }));
+                    // Merge remote catalog updates while strictly preserving local user checkbox clicks
+                    flavors = applyOverridesToList(sheetFlavors);
+                    lastSyncAt = Date.now();
                     persistFlavors();
-                    calculateStats(); 
-                    renderGrid(); 
-                    if (syncStatus) syncStatus.style.color = '#10b981';
+                    calculateStats();
+                    renderGrid();
+                    if (syncStatus) {
+                        syncStatus.textContent = "Live";
+                        syncStatus.style.color = "#10b981";
+                    }
                 }
-            } catch (e) { 
-                console.info("Google Sheet API sync in standby. Running local cache.", e.message); 
-                if (syncStatus) syncStatus.style.color = '#94a3b8';
+            } catch (e) {
+                console.info("Google Sheet API sync in standby. Running local cache.", e.message);
+                if (syncStatus) {
+                    syncStatus.textContent = "Cached";
+                    syncStatus.style.color = "#94a3b8";
+                }
             } finally {
+                isSyncing = false;
                 setTimeout(() => {
-                    if (syncIcon) syncIcon.style.transform = 'none';
-                }, 600);
-            }
-        } 
-
-        let hideDiscontinued = localStorage.getItem('rb_hide_discontinued') === 'true';
-
-        function updateSwitchUI() {
-            const sw = document.getElementById('hide-disc-switch');
-            if (sw) {
-                if (hideDiscontinued) sw.classList.add('active');
-                else sw.classList.remove('active');
+                    if (syncIcon) syncIcon.style.transform = "none";
+                    if (headerSyncBtn) headerSyncBtn.classList.remove("syncing");
+                    if (headerSyncLabel) headerSyncLabel.textContent = "Sync";
+                }, 450);
             }
         }
 
-        window.toggleHideDiscontinued = () => {
+        function startSyncPolling() {
+            if (document.hidden || syncPollTimer !== null) return;
+            syncPollTimer = setInterval(() => {
+                if (!document.hidden) {
+                    fetchTrackerData(false);
+                }
+            }, SYNC_POLL_INTERVAL_MS);
+        }
+
+        function stopSyncPolling() {
+            if (syncPollTimer !== null) {
+                clearInterval(syncPollTimer);
+                syncPollTimer = null;
+            }
+        }
+
+        // --- 5. STATS, FILTERS & RENDERING (ZERO XSS SINKS) ---
+        function updateSwitchUI() {
+            const sw = document.getElementById("hide-disc-switch");
+            if (sw) {
+                sw.classList.toggle("active", hideDiscontinued);
+                sw.setAttribute("aria-checked", String(hideDiscontinued));
+            }
+        }
+
+        function toggleHideDiscontinued() {
             hideDiscontinued = !hideDiscontinued;
-            localStorage.setItem('rb_hide_discontinued', hideDiscontinued);
+            try {
+                localStorage.setItem(LS_HIDE_DISC_KEY, String(hideDiscontinued));
+            } catch (e) {
+                console.warn("Storage warning:", e);
+            }
             updateSwitchUI();
             calculateStats();
             renderGrid();
-        };
+        }
+
+        function isInternationalFlavor(flavor) {
+            const lowerName = String(flavor.name || "").toLowerCase();
+            const lowerCountry = String(flavor.country || "").toLowerCase();
+            return intlKeywords.some(k => lowerName.includes(k) || lowerCountry.includes(k));
+        }
 
         function updateFilterCounts() {
             const baseList = hideDiscontinued ? flavors.filter(f => !f.discontinued) : flavors;
-            
-            const countAll = baseList.length;
-            const countActive = flavors.filter(f => !f.discontinued).length;
-            const countSeasonal = baseList.filter(f => f.seasonal).length;
-            const countDiscontinued = flavors.filter(f => f.discontinued).length;
-            const countSf = baseList.filter(f => f.sf).length;
-            const countIntl = baseList.filter(f => isInternationalFlavor(f.name)).length;
-            const countHad = baseList.filter(f => f.checked).length;
-            const countRemaining = baseList.filter(f => !f.checked).length;
 
-            const elAll = document.getElementById('count-all');
-            const elActive = document.getElementById('count-active');
-            const elSeasonal = document.getElementById('count-seasonal');
-            const elDiscontinued = document.getElementById('count-discontinued');
-            const elSf = document.getElementById('count-sf');
-            const elIntl = document.getElementById('count-intl');
-            const elHad = document.getElementById('count-had');
-            const elRemaining = document.getElementById('count-remaining');
+            const counts = {
+                "count-all": baseList.length,
+                "count-active": flavors.filter(f => !f.discontinued).length,
+                "count-seasonal": baseList.filter(f => f.seasonal).length,
+                "count-discontinued": flavors.filter(f => f.discontinued).length,
+                "count-sf": baseList.filter(f => f.sf).length,
+                "count-intl": baseList.filter(f => isInternationalFlavor(f)).length,
+                "count-had": baseList.filter(f => f.checked).length,
+                "count-remaining": baseList.filter(f => !f.checked).length
+            };
 
-            if (elAll) elAll.innerText = countAll;
-            if (elActive) elActive.innerText = countActive;
-            if (elSeasonal) elSeasonal.innerText = countSeasonal;
-            if (elDiscontinued) elDiscontinued.innerText = countDiscontinued;
-            if (elSf) elSf.innerText = countSf;
-            if (elIntl) elIntl.innerText = countIntl;
-            if (elHad) elHad.innerText = countHad;
-            if (elRemaining) elRemaining.innerText = countRemaining;
+            Object.entries(counts).forEach(([id, value]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = String(value);
+            });
         }
 
-        function calculateStats() { 
+        function calculateStats() {
             const activeFlavors = flavors.filter(f => !f.discontinued);
             const baseList = hideDiscontinued ? activeFlavors : flavors;
-            
-            const total = baseList.length; 
-            const checkedCount = baseList.filter(f => f.checked).length; 
+
+            const total = baseList.length;
+            const checkedCount = baseList.filter(f => f.checked).length;
             const remainingCount = total - checkedCount;
+            const pct = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
 
             const allDiscontinued = flavors.filter(f => f.discontinued);
             const discHad = allDiscontinued.filter(f => f.checked).length;
             const discRemaining = allDiscontinued.length - discHad;
 
-            document.getElementById('stat-progress').innerText = total > 0 ? Math.round((checkedCount / total) * 100) + "%" : "0%"; 
-            document.getElementById('stat-count').innerText = `${checkedCount} / ${total}`; 
-            document.getElementById('stat-remaining').innerText = remainingCount; 
+            document.getElementById("stat-progress").textContent = `${pct}%`;
+            document.getElementById("stat-count").textContent = `${checkedCount} / ${total}`;
+            document.getElementById("stat-remaining").textContent = String(remainingCount);
 
-            const progressCard = document.getElementById('stat-progress').parentElement;
-            const countCard = document.getElementById('stat-count').parentElement;
-            const remainingCard = document.getElementById('stat-remaining').parentElement;
+            const fill = document.getElementById("hero-progress-fill");
+            const caption = document.getElementById("hero-progress-caption");
+            if (fill) fill.style.width = `${pct}%`;
+            if (caption) caption.textContent = `${checkedCount}/${total} (${pct}%)`;
+
+            const progressCard = document.getElementById("card-progress");
+            const countCard = document.getElementById("card-count");
+            const remainingCard = document.getElementById("card-remaining");
 
             if (hideDiscontinued) {
-                progressCard.querySelector('.label').innerText = "Active Progress";
-                countCard.querySelector('.label').innerText = "Active Had";
-                remainingCard.querySelector('.label').innerText = "Active Remaining";
-                
-                let sub = remainingCard.querySelector('.stat-sub');
+                progressCard.querySelector(".label").textContent = "Active Progress";
+                countCard.querySelector(".label").textContent = "Active Had";
+                remainingCard.querySelector(".label").textContent = "Active Left";
+
+                let sub = remainingCard.querySelector(".stat-sub");
                 if (!sub) {
-                    sub = document.createElement('span');
-                    sub.className = 'stat-sub';
+                    sub = document.createElement("span");
+                    sub.className = "stat-sub";
                     remainingCard.appendChild(sub);
                 }
-                sub.innerText = `${discRemaining} Vaulted Hidden`;
+                sub.textContent = `${discRemaining} Vaulted Hidden`;
             } else {
-                progressCard.querySelector('.label').innerText = "Total Progress";
-                countCard.querySelector('.label').innerText = "Flavors Had";
-                remainingCard.querySelector('.label').innerText = "Remaining";
-                
-                const sub = remainingCard.querySelector('.stat-sub');
+                progressCard.querySelector(".label").textContent = "Total Progress";
+                countCard.querySelector(".label").textContent = "Flavors Had";
+                remainingCard.querySelector(".label").textContent = "Remaining";
+
+                const sub = remainingCard.querySelector(".stat-sub");
                 if (sub) sub.remove();
             }
 
             updateFilterCounts();
-        } 
+        }
 
-        function isInternationalFlavor(name) { 
-            return intlKeywords.some(keyword => name.toLowerCase().includes(keyword)); 
-        } 
+        function toggleFlavor(id, isChecked) {
+            const flavor = flavors.find(f => f.id === id);
+            if (!flavor) return;
 
-        function renderGrid() { 
-            const grid = document.getElementById('flavor-grid'); 
-            grid.innerHTML = ''; 
-            
-            const filtered = flavors.filter(f => { 
-                if (hideDiscontinued && f.discontinued && currentFilter !== 'discontinued') return false;
-                if (searchQuery && !f.name.toLowerCase().includes(searchQuery.toLowerCase())) return false; 
-                if (currentFilter === 'active') return !f.discontinued; 
-                if (currentFilter === 'seasonal') return f.seasonal; 
-                if (currentFilter === 'discontinued') return f.discontinued; 
-                if (currentFilter === 'sf') return f.sf; 
-                if (currentFilter === 'intl') return isInternationalFlavor(f.name); 
-                if (currentFilter === 'had') return f.checked; 
-                if (currentFilter === 'remaining') return !f.checked; 
-                return true; 
-            }); 
+            flavor.checked = !!isChecked;
+            localCheckedOverrides[normalizeFlavorKey(flavor.name)] = flavor.checked;
+            persistLocalCheckedOverrides();
+            persistFlavors();
+            calculateStats();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById("flavor-grid");
+            grid.textContent = "";
+
+            const q = searchQuery.trim().toLowerCase();
+            const filtered = flavors.filter(f => {
+                if (hideDiscontinued && f.discontinued && currentFilter !== "discontinued") return false;
+                if (q) {
+                    const hay = `${f.name} ${f.country || ""}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                if (currentFilter === "active") return !f.discontinued;
+                if (currentFilter === "seasonal") return f.seasonal;
+                if (currentFilter === "discontinued") return f.discontinued;
+                if (currentFilter === "sf") return f.sf;
+                if (currentFilter === "intl") return isInternationalFlavor(f);
+                if (currentFilter === "had") return f.checked;
+                if (currentFilter === "remaining") return !f.checked;
+                return true;
+            });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--text-muted); padding: 40px 0; font-size: 1rem;">No matching flavor profiles discovered.</div>`;
+                const emptyDiv = document.createElement("div");
+                emptyDiv.style.cssText = "grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 40px 0; font-size: 0.98rem;";
+                emptyDiv.textContent = "No matching flavor profiles discovered.";
+                grid.appendChild(emptyDiv);
                 return;
             }
 
-            filtered.forEach(flavor => { 
-                const card = document.createElement('div'); 
-                card.className = `flavor-card ${flavor.checked ? 'checked' : ''}`; 
-                
-                const isIntl = isInternationalFlavor(flavor.name);
-                
+            const frag = document.createDocumentFragment();
+
+            filtered.forEach(flavor => {
+                const theme = getEditionTheme(flavor);
+                const isIntl = isInternationalFlavor(flavor);
+
+                const card = document.createElement("div");
+                card.className = `flavor-card${flavor.checked ? " checked" : ""}`;
+                card.style.setProperty("--edition-color", theme.color);
+                card.dataset.flavorId = String(flavor.id);
+
+                const safeName = escapeHtml(flavor.name);
+                const safeThemeLabel = escapeHtml(theme.label);
+
                 card.innerHTML = `
                     <div class="card-header">
-                        <label class="checkbox-container" onclick="event.stopPropagation();">
-                            <input type="checkbox" ${flavor.checked ? 'checked' : ''} onchange="toggleFlavor(${flavor.id}, this.checked)">
+                        <label class="checkbox-container">
+                            <input type="checkbox"${flavor.checked ? " checked" : ""} aria-label="Mark ${safeName} as tried">
                             <span class="checkmark"></span>
                         </label>
-                        <div class="flavor-title">${flavor.name}</div>
+                        <div class="flavor-title-wrap">
+                            <div class="flavor-title">${safeName}</div>
+                        </div>
                     </div>
                     <div class="badge-container">
-                        <span class="badge ${flavor.discontinued ? 'discontinued-status' : 'active-status'}">${flavor.discontinued ? 'Discontinued' : 'Active'}</span>
-                        ${flavor.sf ? '<span class="badge sugar-free">Sugar Free</span>' : ''}
-                        ${flavor.seasonal ? '<span class="badge seasonal">Seasonal</span>' : ''}
-                        ${isIntl ? '<span class="badge intl-status">🌎 International</span>' : ''}
+                        <span class="badge edition-pill"><span class="edition-dot"></span>${safeThemeLabel}</span>
+                        <span class="badge ${flavor.discontinued ? "discontinued-status" : "active-status"}">${flavor.discontinued ? "Discontinued" : "Active"}</span>
+                        ${flavor.sf ? '<span class="badge sugar-free">Sugar Free</span>' : ""}
+                        ${flavor.seasonal ? '<span class="badge seasonal">Seasonal</span>' : ""}
+                        ${isIntl ? '<span class="badge intl-status">🌎 Intl</span>' : ""}
                     </div>
-                `; 
-                
-                card.addEventListener('click', (e) => {
-                    if (e.target.tagName !== 'INPUT') {
-                        const cb = card.querySelector('input[type="checkbox"]');
-                        cb.checked = !cb.checked;
-                        toggleFlavor(flavor.id, cb.checked);
+                `;
+
+                const labelEl = card.querySelector(".checkbox-container");
+                const checkboxEl = card.querySelector('input[type="checkbox"]');
+
+                labelEl.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                });
+
+                checkboxEl.addEventListener("change", (e) => {
+                    toggleFlavor(flavor.id, e.target.checked);
+                });
+
+                card.addEventListener("click", (e) => {
+                    if (e.target.tagName !== "INPUT") {
+                        checkboxEl.checked = !checkboxEl.checked;
+                        toggleFlavor(flavor.id, checkboxEl.checked);
                     }
                 });
 
-                grid.appendChild(card); 
-            }); 
-        } 
+                frag.appendChild(card);
+            });
 
-        window.toggleFlavor = (id, isChecked) => {
-            const flavor = flavors.find(f => f.id === id);
-            if (flavor) {
-                flavor.checked = isChecked;
-                persistFlavors();
-                calculateStats();
-                renderGrid();
-            }
-        };
+            grid.appendChild(frag);
+        }
 
-        window.filterFlavors = (type, el) => { 
-            currentFilter = type; 
-            document.querySelectorAll('.filter-buttons .btn').forEach(b => b.classList.remove('active')); 
-            el.classList.add('active'); 
-            renderGrid(); 
-        }; 
+        function filterFlavors(type, btnEl) {
+            currentFilter = type;
+            document.querySelectorAll("#filter-buttons .btn").forEach(b => b.classList.remove("active"));
+            if (btnEl) btnEl.classList.add("active");
+            renderGrid();
+        }
 
-        window.openChangelog = () => document.getElementById('changelog-modal').classList.add('open'); 
-        window.closeChangelog = () => document.getElementById('changelog-modal').classList.remove('open'); 
-        
-        document.getElementById('search-input').addEventListener('input', (e) => { 
-            searchQuery = e.target.value; 
-            renderGrid(); 
-        }); 
+        function openChangelog() {
+            const modal = document.getElementById("changelog-modal");
+            if (modal) modal.classList.add("open");
+        }
 
-        document.addEventListener("DOMContentLoaded", () => { 
+        function closeChangelog() {
+            const modal = document.getElementById("changelog-modal");
+            if (modal) modal.classList.remove("open");
+        }
+
+        // Expose safe functions on window for backwards compatibility / diagnostics
+        window.fetchTrackerData = fetchTrackerData;
+        window.openChangelog = openChangelog;
+        window.closeChangelog = closeChangelog;
+        window.toggleHideDiscontinued = toggleHideDiscontinued;
+        window.toggleFlavor = toggleFlavor;
+        window.filterFlavors = filterFlavors;
+
+        // --- 6. EVENT WIRING & LIFECYCLE ---
+        document.addEventListener("DOMContentLoaded", () => {
             initLocalFlavors();
             updateSwitchUI();
             calculateStats();
             renderGrid();
-            initFirebaseTelemetry(); 
-            fetchTrackerData(); 
+            initFirebaseTelemetry();
+            fetchTrackerData(true);
+            startSyncPolling();
 
-            // Auto-refresh when user focuses or returns to the browser tab
-            document.addEventListener("visibilitychange", () => {
-                if (document.visibilityState === "visible") fetchTrackerData();
+            // Stale-tab version watcher
+            setTimeout(checkAppVersion, 2000);
+            versionCheckTimer = setInterval(checkAppVersion, VERSION_CHECK_INTERVAL_MS);
+
+            // Wire all UI controls via clean addEventListener (zero inline handlers)
+            document.getElementById("ui-version-tag")?.addEventListener("click", openChangelog);
+            document.getElementById("header-sync-btn")?.addEventListener("click", () => fetchTrackerData(true));
+            document.getElementById("footer-sync-btn")?.addEventListener("click", () => fetchTrackerData(true));
+            document.getElementById("hide-disc-switch")?.addEventListener("click", toggleHideDiscontinued);
+
+            document.getElementById("reset-local-checks-btn")?.addEventListener("click", () => {
+                localCheckedOverrides = {};
+                persistLocalCheckedOverrides();
+                fetchTrackerData(true);
             });
-            window.addEventListener("focus", () => fetchTrackerData());
 
-            // Background polling every 30 seconds
-            setInterval(fetchTrackerData, 30000);
-        }); 
-    </script> 
-</body> 
+            document.getElementById("update-reload-btn")?.addEventListener("click", () => {
+                window.location.reload();
+            });
+
+            document.querySelectorAll("#filter-buttons .btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const type = btn.getAttribute("data-filter") || "all";
+                    filterFlavors(type, btn);
+                });
+            });
+
+            document.getElementById("search-input")?.addEventListener("input", (e) => {
+                searchQuery = e.target.value;
+                renderGrid();
+            });
+
+            const changelogModal = document.getElementById("changelog-modal");
+            const changelogContent = document.getElementById("changelog-modal-content");
+            const changelogCloseBtn = document.getElementById("changelog-close-btn");
+
+            changelogModal?.addEventListener("click", closeChangelog);
+            changelogContent?.addEventListener("click", (e) => e.stopPropagation());
+            changelogCloseBtn?.addEventListener("click", closeChangelog);
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") closeChangelog();
+            });
+
+            // Pause background polling when hidden; resume & check updates cleanly on visibility change
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) {
+                    stopSyncPolling();
+                    if (pendingRemoteVersion && pendingRemoteVersion !== APP_VERSION) {
+                        triggerSafeAutoReload();
+                    }
+                } else {
+                    startSyncPolling();
+                    fetchTrackerData(false);
+                    checkAppVersion();
+                }
+            });
+
+            window.addEventListener("focus", () => {
+                if (!document.hidden) fetchTrackerData(false);
+            });
+        });
+    </script>
+</body>
 </html>

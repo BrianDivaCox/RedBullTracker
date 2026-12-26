@@ -25,6 +25,8 @@ jobs:
           node-version: 20
 
       - name: Run Flavor Radar Crawler
+        env:
+          REDBULL_ADMIN_API_SECRET: ${{ secrets.REDBULL_ADMIN_API_SECRET }}
         run: node scripts/flavor_radar.js
 
       - name: 30-Day Heartbeat Commit (Prevent Auto-Disable)

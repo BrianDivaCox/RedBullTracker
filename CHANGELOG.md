@@ -1,5 +1,18 @@
 # Red Bull Master Tracker - Changelog
 
+## [v5.2.0] - 2026-12-26
+### Security & Fixes
+- Secured backend writes with OAuth and secret authentication.
+- Escaped all flavor cards to block XSS injections.
+- Isolated public GitHub Pages builds from backend files.
+- Fixed manual sync button and preserved local checkboxes.
+- Paused background polling automatically on hidden browser tabs.
+- Added stale-tab auto-reload and tightened database counter rules.
+- Hardened flavor crawler against restaurant and duplicate listings.
+### UI Remodel
+- Compact mobile header reveals 4+ cards above fold.
+- Added edition-colored can accents and slim progress bar.
+
 ## [v5.1.1] - 2026-12-03
 ### Fixed
 - Added write permissions and 30-day heartbeat to flavor_radar workflow.

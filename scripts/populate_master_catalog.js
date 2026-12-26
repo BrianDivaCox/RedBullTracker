@@ -4,7 +4,7 @@
  * Preserves the 22 user-checked flavors.
  */
 
-const DEPLOYMENT_URL = "https://script.google.com/macros/s/AKfycbyYKKMWJyYjwEUFBZmqQs5rdYztIhy1q36V6BeQNRy3-inmylm9YVsdwJg7Bp1z-nmP/exec";
+const DEPLOYMENT_URL = "https://script.google.com/macros/s/AKfycbxHfVnwWPpRSxZS0ko0CLoSi4MOvlWC879kh5ggnPT9BAaGTd8wG4DOkGURF6D_Dow/exec";
 
 const MASTER_FLAVORS = [
   // --- 1. CORE & SUGARFREE ---
@@ -95,6 +95,14 @@ const MASTER_FLAVORS = [
 ];
 
 async function run() {
+  const adminSecret = String(
+    process.env.REDBULL_ADMIN_API_SECRET || process.env.ADMIN_API_SECRET || ""
+  ).trim();
+  if (!adminSecret) {
+    console.error("❌ Set REDBULL_ADMIN_API_SECRET (or ADMIN_API_SECRET) before running resetMasterCatalog.");
+    process.exit(1);
+  }
+
   console.log(`🚀 Resetting Google Sheet with ${MASTER_FLAVORS.length} curated master flavors...`);
   console.log(`⭐ Preserving ${MASTER_FLAVORS.filter(f => f.checked).length} checked flavors.`);
 
@@ -103,6 +111,7 @@ async function run() {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       action: "resetMasterCatalog",
+      adminSecret: adminSecret,
       flavors: MASTER_FLAVORS
     })
   });

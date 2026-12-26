@@ -1,0 +1,6 @@
+{
+  "version": "5.2.0",
+  "forceReload": true,
+  "updatedAt": "2026-12-26T00:00:00Z",
+  "notes": "Security hardening, XSS protection, checkbox sync merge, mobile compact remodel, edition color accents."
+}
