@@ -1,5 +1,17 @@
 # Red Bull Master Tracker - Changelog
 
+## [v5.2.2] - 2026-12-26
+### Installable App (PWA)
+- Added in-page PWA Install App button in header.
+- Added manifest, service worker, and custom app icons.
+- Added iOS Safari Add to Home Screen dialog.
+
+## [v5.2.1] - 2026-12-26
+### Hosting & Deployment
+- Deployed dedicated Firebase Hosting at redbulltracker.web.app.
+- Isolated public web builds with predeploy security checks.
+- Added no-cache headers for instant update reloads.
+
 ## [v5.2.0] - 2026-12-26
 ### Security & Fixes
 - Secured backend writes with OAuth and secret authentication.

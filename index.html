@@ -3,7 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title id="page-title">Red Bull Master Tracker v5.2.0</title>
+    <title id="page-title">Red Bull Master Tracker v5.2.2</title>
+    <meta name="theme-color" content="#080c18">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="RedBull">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -176,6 +182,167 @@
         }
         .sync-btn.syncing .sync-spin-icon {
             animation: spin-360 0.8s linear infinite;
+        }
+        .install-app-btn {
+            background: linear-gradient(135deg, rgba(228, 0, 43, 0.22) 0%, rgba(255, 204, 0, 0.22) 100%);
+            color: #fef3c7;
+            border: 1px solid rgba(255, 204, 0, 0.55);
+            font-size: 0.78rem;
+            font-weight: 700;
+            font-family: 'Outfit', sans-serif;
+            min-height: 32px;
+            padding: 0 12px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .install-app-btn[hidden] {
+            display: none;
+        }
+        .install-app-btn:hover {
+            background: linear-gradient(135deg, rgba(228, 0, 43, 0.34) 0%, rgba(255, 204, 0, 0.32) 100%);
+            border-color: var(--rb-yellow);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(255, 204, 0, 0.22);
+        }
+        .install-app-btn i {
+            color: var(--rb-yellow);
+        }
+
+        /* Native iOS Install Guide Dialog */
+        dialog.ios-install-dialog {
+            margin: auto;
+            padding: 0;
+            border: 1px solid rgba(255, 204, 0, 0.35);
+            border-radius: 18px;
+            background: #121829;
+            color: var(--text-color);
+            width: min(92vw, 400px);
+            max-width: 92vw;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+        dialog.ios-install-dialog[open] {
+            display: block;
+        }
+        dialog.ios-install-dialog:modal {
+            overscroll-behavior: contain;
+        }
+        dialog.ios-install-dialog::backdrop {
+            overflow: hidden;
+            overscroll-behavior: contain;
+            background: rgba(4, 6, 14, 0.8);
+            backdrop-filter: blur(8px);
+        }
+        .ios-dialog-body {
+            padding: 22px 22px 20px;
+        }
+        .ios-dialog-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+        .ios-dialog-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 204, 0, 0.35);
+            flex-shrink: 0;
+        }
+        .ios-dialog-head h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.18rem;
+            font-weight: 800;
+            color: #fff;
+            margin: 0;
+            line-height: 1.25;
+        }
+        .ios-dialog-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+        .ios-steps {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 0 0 18px;
+            padding: 12px;
+            background: rgba(8, 12, 24, 0.72);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+        .ios-steps li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .ios-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255, 204, 0, 0.16);
+            color: var(--rb-yellow);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.78rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .ios-dialog-actions {
+            display: flex;
+            justify-content: flex-end;
+        }
+        .ios-dialog-close-btn {
+            background: var(--rb-yellow);
+            color: #090e1c;
+            border: none;
+            border-radius: 10px;
+            padding: 9px 18px;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 0.86rem;
+            cursor: pointer;
+            min-height: 36px;
+        }
+        .ios-dialog-close-btn:hover {
+            filter: brightness(1.06);
+        }
+
+        /* Lightweight PWA Status Toast */
+        .pwa-toast {
+            position: fixed;
+            left: 50%;
+            bottom: 20px;
+            transform: translateX(-50%) translateY(16px);
+            background: #121829;
+            color: #f8fafc;
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            border-radius: 999px;
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            z-index: 1200;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            max-width: calc(100vw - 24px);
+            text-align: center;
+        }
+        .pwa-toast.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
         @keyframes spin-360 {
             from { transform: rotate(0deg); }
@@ -691,8 +858,16 @@
                 margin-bottom: 8px;
             }
             .hero-top {
-                gap: 6px;
+                flex-wrap: wrap;
+                gap: 6px 8px;
                 margin-bottom: 8px;
+            }
+            .hero-brand {
+                flex: 1 1 190px;
+            }
+            .hero-actions {
+                gap: 5px;
+                margin-left: auto;
             }
             .hero-logo-badge {
                 width: 26px;
@@ -717,6 +892,15 @@
             .sync-btn {
                 padding: 4px 9px;
                 font-size: 0.7rem;
+            }
+            .install-app-btn {
+                min-height: 32px;
+                padding: 0 8px;
+                font-size: 0.68rem;
+                gap: 4px;
+            }
+            .install-app-btn .install-full-label {
+                display: none;
             }
             .stats-grid {
                 gap: 6px;
@@ -861,9 +1045,13 @@
                     <h1>Red Bull Master Tracker</h1>
                 </div>
                 <div class="hero-actions">
+                    <button type="button" class="install-app-btn" id="installAppBtn" hidden aria-label="Install RedBull Tracker app">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        <span>Install<span class="install-full-label"> App</span></span>
+                    </button>
                     <button type="button" class="version-tag" id="ui-version-tag" title="View Changelog">
                         <i class="fa-solid fa-tag"></i>
-                        <span id="ui-version-text">v5.2.0</span><span class="version-full-label"> • Changelog</span>
+                        <span id="ui-version-text">v5.2.2</span><span class="version-full-label"> • Changelog</span>
                     </button>
                     <button type="button" class="sync-btn" id="header-sync-btn" title="Refresh catalog from Google Sheet">
                         <i class="fa-solid fa-arrows-rotate sync-spin-icon" id="header-sync-icon"></i>
@@ -935,7 +1123,7 @@
                 </button>
             </div>
             <div class="footer-meta">
-                &copy; 2026 Red Bull Master Tracker • <span id="ui-footer-version">Current Version: v5.2.0</span>
+                &copy; 2026 Red Bull Master Tracker • <span id="ui-footer-version">Current Version: v5.2.2</span>
             </div>
             <div class="sync-note-row">
                 <span id="sync-note-text"><i class="fa-solid fa-shield-halved" style="color: var(--rb-neon-cyan); margin-right: 4px;"></i>Local checks stay saved on this device while catalog updates merge from Sheet (Admin edits master Sheet directly).</span>
@@ -951,6 +1139,22 @@
         <div class="modal-content" id="changelog-modal-content">
             <button type="button" class="close-btn" id="changelog-close-btn" aria-label="Close changelog">&times;</button>
             <h2 id="changelog-modal-title">System Changelog</h2>
+            <div class="log-entry">
+                <span class="log-version">v5.2.2</span><span class="log-date">December 2026</span>
+                <ul class="log-list">
+                    <li>Added in-page PWA Install App button in header.</li>
+                    <li>Added manifest, service worker, and custom app icons.</li>
+                    <li>Added iOS Safari Add to Home Screen dialog.</li>
+                </ul>
+            </div>
+            <div class="log-entry">
+                <span class="log-version">v5.2.1</span><span class="log-date">December 2026</span>
+                <ul class="log-list">
+                    <li>Deployed dedicated Firebase Hosting at redbulltracker.web.app.</li>
+                    <li>Isolated public web builds with predeploy security checks.</li>
+                    <li>Added no-cache headers for instant update reloads.</li>
+                </ul>
+            </div>
             <div class="log-entry">
                 <span class="log-version">v5.2.0</span><span class="log-date">December 2026</span>
                 <ul class="log-list">
@@ -1047,8 +1251,40 @@
         </div>
     </div>
 
+    <!-- NATIVE IOS INSTALL GUIDE DIALOG -->
+    <dialog class="ios-install-dialog" id="ios-install-dialog" closedby="any" aria-labelledby="ios-install-title">
+        <div class="ios-dialog-body">
+            <div class="ios-dialog-head">
+                <img class="ios-dialog-icon" src="./icons/apple-touch-icon.png" alt="RedBull Tracker icon">
+                <div>
+                    <h1 id="ios-install-title">Install RedBull Tracker</h1>
+                    <p class="ios-dialog-sub">Add to your iPhone or iPad Home Screen</p>
+                </div>
+            </div>
+            <ol class="ios-steps">
+                <li>
+                    <span class="ios-step-num">1</span>
+                    <span>Tap <strong>Share</strong> <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i> in Safari&apos;s toolbar.</span>
+                </li>
+                <li>
+                    <span class="ios-step-num">2</span>
+                    <span>Scroll and tap <strong>Add to Home Screen</strong>.</span>
+                </li>
+                <li>
+                    <span class="ios-step-num">3</span>
+                    <span>Tap <strong>Add</strong> to launch full-screen anytime.</span>
+                </li>
+            </ol>
+            <form method="dialog" class="ios-dialog-actions">
+                <button type="submit" value="close" class="ios-dialog-close-btn" id="ios-dialog-close-btn" autofocus>Got It</button>
+            </form>
+        </div>
+    </dialog>
+
+    <div class="pwa-toast" id="pwa-toast" role="status" aria-live="polite"></div>
+
     <script type="module">
-        const APP_VERSION = "5.2.0";
+        const APP_VERSION = "5.2.2";
         const VERSION_CHECK_INTERVAL_MS = 5 * 60 * 1000;
         const SYNC_POLL_INTERVAL_MS = 30 * 1000;
         const AUTO_SYNC_COOLDOWN_MS = 15 * 1000;
@@ -1727,13 +1963,128 @@
         window.toggleFlavor = toggleFlavor;
         window.filterFlavors = filterFlavors;
 
-        // --- 6. EVENT WIRING & LIFECYCLE ---
+        // --- 6. PWA INSTALL PROMPT & SERVICE WORKER ---
+        let deferredInstallPrompt = null;
+        let pwaToastTimer = null;
+
+        function showPwaToast(message) {
+            const toast = document.getElementById("pwa-toast");
+            if (!toast) return;
+            toast.textContent = String(message || "");
+            toast.classList.add("visible");
+            if (pwaToastTimer !== null) clearTimeout(pwaToastTimer);
+            pwaToastTimer = setTimeout(() => {
+                toast.classList.remove("visible");
+                pwaToastTimer = null;
+            }, 3400);
+        }
+
+        function isStandaloneMode() {
+            return (
+                (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+                window.navigator.standalone === true
+            );
+        }
+
+        function isIosSafari() {
+            const ua = String(navigator.userAgent || "");
+            const isIos = /iphone|ipad|ipod/i.test(ua);
+            const isSafari = /safari/i.test(ua) && !/crios|fxios|edgios|opios/i.test(ua);
+            return isIos && isSafari;
+        }
+
+        function initPwaInstall() {
+            const installBtn = document.getElementById("installAppBtn");
+            const iosDialog = document.getElementById("ios-install-dialog");
+
+            if (iosDialog) {
+                iosDialog.addEventListener("close", () => {
+                    iosDialog.returnValue = "";
+                });
+
+                // Light-dismiss fallback for browsers without closedBy (e.g. iOS Safari)
+                if (!("closedBy" in HTMLDialogElement.prototype)) {
+                    const isOutsideDialog = (e, dialog) => {
+                        const r = dialog.getBoundingClientRect();
+                        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                    };
+                    let pressedOutside = false;
+                    iosDialog.addEventListener("pointerdown", (e) => {
+                        pressedOutside = isOutsideDialog(e, iosDialog);
+                    });
+                    iosDialog.addEventListener("pointerup", (e) => {
+                        if (pressedOutside && isOutsideDialog(e, iosDialog)) {
+                            iosDialog.close();
+                        }
+                    });
+                }
+            }
+
+            if (installBtn) {
+                if (isStandaloneMode()) {
+                    installBtn.hidden = true;
+                } else if (isIosSafari()) {
+                    installBtn.hidden = false;
+                }
+
+                installBtn.addEventListener("click", async () => {
+                    if (deferredInstallPrompt) {
+                        const promptEvent = deferredInstallPrompt;
+                        deferredInstallPrompt = null;
+                        try {
+                            await promptEvent.prompt();
+                            const choice = await promptEvent.userChoice;
+                            if (choice && choice.outcome === "accepted") {
+                                installBtn.hidden = true;
+                                showPwaToast("RedBull Tracker installed!");
+                            } else {
+                                installBtn.hidden = true;
+                            }
+                        } catch (err) {
+                            installBtn.hidden = true;
+                            console.warn("Install prompt notice:", err);
+                        }
+                        return;
+                    }
+
+                    if (isIosSafari() && !isStandaloneMode() && iosDialog && typeof iosDialog.showModal === "function") {
+                        iosDialog.showModal();
+                    }
+                });
+            }
+
+            window.addEventListener("beforeinstallprompt", (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                if (installBtn && !isStandaloneMode()) {
+                    installBtn.hidden = false;
+                }
+            });
+
+            window.addEventListener("appinstalled", () => {
+                deferredInstallPrompt = null;
+                if (installBtn) installBtn.hidden = true;
+                if (iosDialog && iosDialog.open) iosDialog.close();
+                showPwaToast("RedBull Tracker installed to your home screen!");
+            });
+
+            if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+                window.addEventListener("load", () => {
+                    navigator.serviceWorker.register("./sw.js").catch((err) => {
+                        console.warn("Service worker registration notice:", err);
+                    });
+                });
+            }
+        }
+
+        // --- 7. EVENT WIRING & LIFECYCLE ---
         document.addEventListener("DOMContentLoaded", () => {
             initLocalFlavors();
             updateSwitchUI();
             calculateStats();
             renderGrid();
             initFirebaseTelemetry();
+            initPwaInstall();
             fetchTrackerData(true);
             startSyncPolling();
 

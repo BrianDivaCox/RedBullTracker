@@ -4,6 +4,7 @@ dist/
 dist-ssr/
 build/
 _site/
+.firebase/
 .cache/
 
 # Environment, Secrets & Credentials

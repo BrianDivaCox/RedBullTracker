@@ -1,6 +1,6 @@
 {
-  "version": "5.2.0",
+  "version": "5.2.2",
   "forceReload": true,
-  "updatedAt": "2026-12-26T00:00:00Z",
-  "notes": "Security hardening, XSS protection, checkbox sync merge, mobile compact remodel, edition color accents."
+  "updatedAt": "2026-12-26T22:08:00Z",
+  "notes": "In-page PWA Install App button, web manifest, service worker, custom icons, and iOS Safari install dialog."
 }
