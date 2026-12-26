@@ -1,10 +1,19 @@
 /**
  * Red Bull Master Tracker - Backend Web API & Auto-Append Engine
- * Project: RedBullTracker v5.2.0
+ * Project: RedBullTracker v5.2.3
  * Spreadsheet: 1Ey-jAHm0tR8ejP9fCSjQ0PAWtcfGTpMCWkFGdjSoi8c
  */
 
 const TARGET_SPREADSHEET_ID = "1Ey-jAHm0tR8ejP9fCSjQ0PAWtcfGTpMCWkFGdjSoi8c";
+
+function sanitizeSheetCell_(val) {
+  if (val === null || val === undefined) return "";
+  const str = String(val);
+  if (/^[=+\-@\t\r]/.test(str)) {
+    return "'" + str;
+  }
+  return str;
+}
 
 /**
  * Constant-time string comparison to prevent timing side-channels.
@@ -38,7 +47,7 @@ function requireAdmin_(e, body) {
     body.adminSecret || body.apiSecret || params.adminSecret || params.apiSecret || ""
   ).trim();
 
-  if (expectedSecret.length > 0 && providedSecret.length > 0) {
+  if (expectedSecret.length >= 16 && providedSecret.length > 0) {
     if (timingSafeEqual_(providedSecret, expectedSecret)) {
       return { ok: true, method: "secret" };
     }
@@ -67,6 +76,12 @@ function requireAdmin_(e, body) {
       }
       if (expSeconds > 0 && expSeconds * 1000 <= Date.now()) {
         return { ok: false, error: "Unauthorized: expired Google OAuth ID token." };
+      }
+
+      const expectedAud = String(props.getProperty("GOOGLE_OAUTH_CLIENT_ID") || "").trim();
+      const tokenAud = String(info.aud || "").trim();
+      if (!expectedAud || tokenAud !== expectedAud) {
+        return { ok: false, error: "Unauthorized: Google OAuth client audience mismatch or unconfigured." };
       }
 
       const allowedEmails = new Set();
@@ -359,7 +374,7 @@ function doPost(e) {
         if (!name) continue;
 
         const newRow = new Array(cols.headers.length).fill("");
-        newRow[cols.nameIdx] = name;
+        newRow[cols.nameIdx] = sanitizeSheetCell_(name);
         if (cols.checkIdx !== -1) newRow[cols.checkIdx] = !!item.checked;
         if (cols.sfIdx !== -1) newRow[cols.sfIdx] = item.sf !== undefined ? !!item.sf : inferSugarFree_(name);
         if (cols.discIdx !== -1) {
@@ -370,7 +385,7 @@ function doPost(e) {
           }
         }
         if (cols.seasonIdx !== -1) newRow[cols.seasonIdx] = item.seasonal !== undefined ? !!item.seasonal : inferSeasonal_(name);
-        if (cols.countryIdx !== -1 && item.country) newRow[cols.countryIdx] = String(item.country).trim();
+        if (cols.countryIdx !== -1 && item.country) newRow[cols.countryIdx] = sanitizeSheetCell_(String(item.country).trim());
 
         rowsToAdd.push(newRow);
       }
@@ -411,7 +426,7 @@ function doPost(e) {
         const isSeasonal = item.seasonal !== undefined ? !!item.seasonal : inferSeasonal_(name);
 
         const newRow = new Array(cols.headers.length).fill("");
-        newRow[cols.nameIdx] = name;
+        newRow[cols.nameIdx] = sanitizeSheetCell_(name);
         if (cols.checkIdx !== -1) newRow[cols.checkIdx] = !!item.checked;
         if (cols.sfIdx !== -1) newRow[cols.sfIdx] = isSf;
         if (cols.discIdx !== -1) {
@@ -422,7 +437,7 @@ function doPost(e) {
           }
         }
         if (cols.seasonIdx !== -1) newRow[cols.seasonIdx] = isSeasonal;
-        if (cols.countryIdx !== -1 && item.country) newRow[cols.countryIdx] = String(item.country).trim();
+        if (cols.countryIdx !== -1 && item.country) newRow[cols.countryIdx] = sanitizeSheetCell_(String(item.country).trim());
 
         sheet.appendRow(newRow);
         existingNames.add(lowerName);

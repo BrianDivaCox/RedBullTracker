@@ -1,4 +1,4 @@
-const STATIC_CACHE = "redbull-tracker-static-v5.2.2";
+const STATIC_CACHE = "redbull-tracker-static-v5.2.3";
 const STATIC_ASSETS = [
   "./manifest.json",
   "./icons/icon-192.png",

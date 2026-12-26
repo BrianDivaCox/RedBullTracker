@@ -1,10 +1,10 @@
 /**
- * Red Bull Flavor Radar - Automated Discovery Bot (v5.2.0)
+ * Red Bull Flavor Radar - Automated Discovery Bot (v5.2.3)
  * Crawls product registry feeds and adds strictly verified, deduplicated
  * Red Bull flavors to the Google Sheet using authenticated POST requests.
  */
 
-const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbxHfVnwWPpRSxZS0ko0CLoSi4MOvlWC879kh5ggnPT9BAaGTd8wG4DOkGURF6D_Dow/exec";
+const API_ENDPOINT = "https://script.google.com/macros/s/AKfycbzbHsQ7Sbr2jp5FgPt4zGDQ7aFSyNi841TB4xToO3VxI1lJjLw2XW2hbUxbmvt42ZJE/exec";
 
 // Public global registries and flavor feeds (OpenFoodFacts API v2)
 const REGISTRY_SOURCES = [

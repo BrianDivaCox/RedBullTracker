@@ -24,26 +24,13 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
       - name: Stage public web files into _site
-        run: |
-          rm -rf _site
-          mkdir -p _site
-          cp index.html _site/index.html
-          cp version.json _site/version.json
-          for f in favicon.ico manifest.json robots.txt; do
-            if [ -f "$f" ]; then cp "$f" "_site/$f"; fi
-          done
-          for d in assets icons images; do
-            if [ -d "$d" ]; then cp -R "$d" "_site/$d"; fi
-          done
-          # Security verification: ensure zero backend/scripts/config files are staged
-          for forbidden in backend scripts database.rules.json firebase.json .clasp.json; do
-            if [ -e "_site/$forbidden" ]; then
-              echo "ERROR: Forbidden file staged in _site: $forbidden"
-              exit 1
-            fi
-          done
-          ls -la _site
+        run: node scripts/stage_public.js
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

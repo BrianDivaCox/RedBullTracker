@@ -1,5 +1,11 @@
 # Red Bull Master Tracker - Changelog
 
+## [v5.2.3] - 2026-12-26
+### Security
+- Unified GitHub Pages staging with secure public stage script.
+- Added spreadsheet formula escaping for flavor and country fields.
+- Enforced fail-closed OAuth audience check and 16-char secret minimum.
+
 ## [v5.2.2] - 2026-12-26
 ### Installable App (PWA)
 - Added in-page PWA Install App button in header.

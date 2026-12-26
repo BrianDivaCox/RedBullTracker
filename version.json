@@ -1,6 +1,6 @@
 {
-  "version": "5.2.2",
+  "version": "5.2.3",
   "forceReload": true,
-  "updatedAt": "2026-12-26T22:08:00Z",
-  "notes": "In-page PWA Install App button, web manifest, service worker, custom icons, and iOS Safari install dialog."
+  "updatedAt": "2026-12-26T23:42:00Z",
+  "notes": "Security hardening: fail-closed OAuth aud check, 16-char admin secret minimum, formula escaping, and unified public staging."
 }
