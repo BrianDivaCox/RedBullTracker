@@ -1,5 +1,5 @@
 /**
- * Red Bull Flavor Radar - Automated Discovery Bot (v5.2.3)
+ * Red Bull Flavor Radar - Automated Discovery Bot (v5.2.4)
  * Crawls product registry feeds and adds strictly verified, deduplicated
  * Red Bull flavors to the Google Sheet using authenticated POST requests.
  */
@@ -166,7 +166,7 @@ async function runFlavorRadar() {
     process.env.REDBULL_ADMIN_API_SECRET || process.env.ADMIN_API_SECRET || ""
   ).trim();
 
-  console.log(`📡 [Flavor Radar Bot v5.2.0] Starting discovery scan${dryRun ? " (DRY RUN)" : ""}...`);
+  console.log(`📡 [Flavor Radar Bot v5.2.4] Starting discovery scan${dryRun ? " (DRY RUN)" : ""}...`);
 
   // 1. Fetch current catalog from Google Sheet
   let currentCatalog = [];

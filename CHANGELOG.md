@@ -1,5 +1,10 @@
 # Red Bull Master Tracker - Changelog
 
+## [v5.2.4] - 2026-12-30
+### Automation
+- Upgraded Flavor Radar workflow runner to Node 24.
+- Configured GitHub repository secret for authenticated flavor writes.
+
 ## [v5.2.3] - 2026-12-26
 ### Security
 - Unified GitHub Pages staging with secure public stage script.

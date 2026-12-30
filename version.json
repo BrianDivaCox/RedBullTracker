@@ -1,6 +1,6 @@
 {
-  "version": "5.2.3",
+  "version": "5.2.4",
   "forceReload": true,
-  "updatedAt": "2026-12-26T23:42:00Z",
-  "notes": "Security hardening: fail-closed OAuth aud check, 16-char admin secret minimum, formula escaping, and unified public staging."
+  "updatedAt": "2026-12-30T15:30:00Z",
+  "notes": "Upgraded Flavor Radar workflow runner to Node 24 and configured GitHub Actions secret for authenticated writes."
 }
